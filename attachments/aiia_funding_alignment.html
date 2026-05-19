@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=816, initial-scale=1.0">
+<meta name="description" content="Allergic II Average — Funding Alignment Guide. A reference document for school administrators exploring Title I, Perkins V, Student Activities, and SEL budget lines for Matt Le speaking engagements.">
+<meta name="author" content="Allergic II Average · Matt Le">
+<meta name="category" content="Budget & Funding Support">
+<meta name="document-type" content="Funding Alignment Reference — For Internal Use">
+<meta property="og:title" content="AIIA Funding Alignment Guide">
+<meta property="og:description" content="How the Allergic II Average program can qualify for school funding sources including Title I, Perkins V, and SEL budget lines.">
+<meta property="og:site_name" content="Allergic II Average">
+<title>AIIA — Funding Alignment Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:        #E8401C;
+  --black:      #111111;
+  --near-black: #1C1918;
+  --warm-white: #FAF8F5;
+  --cream:      #F0EDE6;
+  --sand:       #E2DBD0;
+  --stone:      #C8BFB2;
+  --pebble:     #A09288;
+  --warm-mid:   #5A5248;
+  --warm-dark:  #2E2824;
+  --rule:       #D8D1C8;
+  --amber:      #D4920A;
+}
+
+/* 8.5in × 11in at 96dpi = 816px × 1056px */
+@page {
+  size: 8.5in 11in;
+  margin: 0;
+}
+
+html {
+  background: #2A2520;
+  min-height: 100%;
+  padding: 24px 0 48px;
+}
+
+body {
+  width: 816px;
+  margin: 0 auto;
+  font-family: 'Barlow', sans-serif;
+  color: var(--warm-mid);
+  -webkit-font-smoothing: antialiased;
+  transform-origin: top center;
+}
+
+@media screen and (max-width: 860px) {
+  body {
+    transform: scale(calc((100vw - 32px) / 816));
+    transform-origin: top left;
+    margin-left: 16px;
+  }
+}
+
+@media print {
+  html { background: none; padding: 0; }
+  body { transform: none; margin: 0; }
+  .page { page-break-after: always; }
+}
+
+.page {
+  width: 816px;
+  height: 1056px;
+  background: var(--warm-white);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page + .page {
+  margin-top: 24px;
+}
+
+/* ── HEADER ── */
+.doc-header {
+  background: var(--black);
+  padding: 22px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.header-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-right {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  text-align: right;
+  line-height: 1.7;
+}
+
+/* ── RED ACCENT RULE ── */
+.accent-rule-wrap {
+  padding: 0 56px;
+  flex-shrink: 0;
+}
+
+.accent-rule {
+  height: 2px;
+  width: 44px;
+  background: var(--red);
+  margin: 18px 0 0 0;
+}
+
+/* ── BODY ── */
+.doc-body {
+  flex: 1;
+  padding: 24px 56px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.doc-footer-group {
+  margin-top: auto;
+}
+
+/* ── INTRO ── */
+.intro-section {
+  margin-bottom: 20px;
+}
+
+.doc-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.doc-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--warm-dark);
+  line-height: 1.0;
+  margin-bottom: 14px;
+}
+
+.doc-intro {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--warm-mid);
+  max-width: 600px;
+  border-left: 3px solid var(--rule);
+  padding-left: 18px;
+}
+
+/* ── FUNDING GRID ── */
+.funding-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.funding-card {
+  background: var(--cream);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.funding-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 3px;
+  background: var(--rule);
+}
+
+.funding-card.primary::before {
+  background: var(--red);
+}
+
+.funding-card-left {
+  padding: 14px 16px 14px 20px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+.funding-card-right {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.funding-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pebble);
+}
+
+.funding-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--warm-dark);
+  line-height: 1.0;
+}
+
+.funding-sub {
+  font-size: 10px;
+  color: var(--pebble);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.funding-rule {
+  display: none;
+}
+
+.funding-body {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--warm-mid);
+}
+
+.funding-caveat {
+  font-size: 10px;
+  color: var(--pebble);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ── TAILORING SECTION ── */
+.tailoring-section {
+  margin-bottom: 16px;
+}
+
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--warm-dark);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.tailoring-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tailoring-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.tailoring-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--red);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.tailoring-text {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--warm-mid);
+}
+
+.tailoring-text strong {
+  color: var(--warm-dark);
+  font-weight: 600;
+}
+
+/* ── NEXT STEP ── */
+.next-step {
+  background: var(--black);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+.next-step-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.next-step-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+.next-step-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.55;
+}
+
+.next-step-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+/* ── FOOTER ── */
+.doc-footer {
+  height: 5px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+.footer-meta {
+  padding: 8px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-meta-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pebble);
+}
+
+.disclaimer {
+  padding: 10px 56px 6px;
+  flex-shrink: 0;
+}
+
+.disclaimer-text {
+  font-size: 9.5px;
+  color: var(--stone);
+  line-height: 1.55;
+  font-style: italic;
+}
+/* ── ABOUT SECTION ── */
+.about-section {
+  margin-bottom: 22px;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+  background: var(--cream);
+  position: relative;
+}
+
+.about-inner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 3px;
+  background: var(--red);
+}
+
+.about-tag-col {
+  padding: 16px 16px 16px 20px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--warm-dark);
+  line-height: 1.3;
+}
+
+.about-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-credential {
+  font-size: 10px;
+  color: var(--pebble);
+  font-style: italic;
+  line-height: 1.4;
+  padding-left: 8px;
+  border-left: 2px solid var(--rule);
+}
+
+.about-body {
+  padding: 16px 18px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--warm-mid);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     PAGE 1 — Intro + Funding Sources
+     ═══════════════════════════════════════ -->
+<div class="page">
+
+  <div class="doc-header">
+    <div class="header-logo-area">
+      <svg width="140" height="61" viewBox="0 0 263.4 115.5" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="129.5 0 129.5 96.2 110.3 96.2 110.3 67.2 57.8 67.2 84.8 48.2 110.3 48.2 110.3 23.3 33.6 76.7 42.3 76.7 69.6 95.9 0 95.9 0 76.9 110.7 0 129.5 0"/>
+        <path d="M193.8,95.7l27.2-19.2h8.8l-76.8-53.5v24.9h25.5l27,18.7v.4c0,.3-.3-.1-.4-.1h-52.2v28.9l-.4.4h-18.8V-.2h18.8l110.1,76.3c.2.1.6.6.6.8v18.5l-.4.4h-69.2Z"/>
+        <path d="M80.7,101.9c3.2.5,3.4,5.1,1.3,6.8,2.2,1.6.7,4.4,1.4,6.6h-2.1c-.8-1.9,1-5.9-2.2-5.5v5.5h-2.2v-13.4c1.2.1,2.6-.2,3.7,0ZM79.2,107.9c2.4,1,2.3-3.5,1.4-4h-1.4c0-.1,0,4,0,4Z"/>
+        <path d="M95,112.8c-.5,3.6-5.9,3.5-6.2,0s-.2-6.8,0-8.6.9-2.1,2-2.3c3.4-.5,4.4,1.5,4.2,4.5h-2.2s-.1-2.4-.1-2.4c-.5-.4-1.4-.4-1.8.2s-.5,8.3,0,9c2.6,1.2,1.7-1.6,1.8-3.2-1.3-.3-1-.9-1-2.1h3.1c-.2,1.5.2,3.4,0,4.9Z"/>
+        <path d="M37.1,102l2.2,13.4h-2.2s-.2-2.4-.2-2.4h-1.7s.3-1.9.3-1.9h1s-.8-6.2-.8-6.2l-1.6,10.2c-.2.7-1.3.3-1.9.4l1.9-13.4h3.1Z"/>
+        <path d="M114.4,106.5h-2.2s-.1-2.4-.1-2.4c-.3-.4-1.4-.4-1.7,0-.5.6-.5,8.2,0,9s1.2.6,1.8.2v-2.5c.1,0,.5-.4.5-.4h1.8c0,1.4.1,3.9-1.4,4.7s-4.6.2-4.9-2-.2-6.5,0-8.4,1.7-3.1,4-2.7,2.4,2.8,2.3,4.5Z"/>
+        <polygon points="71.5 101.9 71.5 103.9 67.9 103.9 67.9 107.7 70.8 107.8 70.8 109.6 67.9 109.6 67.9 113.4 71.5 113.4 71.5 115.4 65.7 115.4 65.7 101.9 71.5 101.9"/>
+        <polygon points="57.3 101.9 57.3 113.4 60.7 113.4 60.7 115.4 55.2 115.4 55.2 101.9 57.3 101.9"/>
+        <polygon points="46.5 101.9 46.5 113.4 50.1 113.4 50.1 115.4 44.6 115.4 44.6 101.9 46.5 101.9"/>
+        <path d="M102.7,115.4h-2.2v-13.4c.7,0,1.6-.3,2.2.4v13.1Z"/>
+        <path d="M129.1,101.9v13.4h-2.2v-13.1c.5-.6,1.4-.3,2.2-.4Z"/>
+        <path d="M137,115.4h-2.2v-13.4c.7,0,1.6-.3,2.2.4v13.1Z"/>
+        <path d="M185.2,101.9c2.3,0,5.2-.5,5.5,2.5s.1,3.5-1.7,4.7c2.7.5,1.2,4.3,1.9,6.2h-.9c-.7-3.4,1-6.6-4.1-6v6h-.7v-13.4ZM185.9,102.9v5.4l.4.3c1.8,0,3.3.1,3.5-2,.3-3.5-.3-4-3.8-3.7Z"/>
+        <path d="M214,109.4h-1.7s0-1,0-1h2.2c.6.2.5,2.8.4,3.5-.2,2.4-1,3.9-3.7,3.5s-1.7-.8-2-1.8c-.5-1.7-.5-8.5.1-10.1s1.1-1.3,1.5-1.4c2.9-.9,4.3,1.7,4.1,4.2h-1c.9-3.6-3.6-5.3-4.1-1.3s-.2,5.8,0,7.4,1.8,3.1,3.4,1.8.7-1,.7-1.1v-3.7Z"/>
+        <path d="M203.7,115.4h-.9s-.7-2.8-.7-2.8h-4.1s-.6,2.5-.6,2.5l-.8.2,3-13.4h.9s.3.4.3.4l2.9,13ZM202,111.5l-2-8.2-1.8,8.2h3.8Z"/>
+        <path d="M153.7,102l2.9,13.4-.9-.4-2.5-11.6c-.5,0-.4.5-.5.8-.7,2.4-.9,5-1.7,7.3h2.6s0,1,0,1h-2.9s-.5,2.7-.5,2.7l-.7.2,2.7-13,.3-.4h1Z"/>
+        <path d="M165,113.9l2.7-11.6.9-.4c-.9,4-1.5,8.2-2.6,12.2s-.1,1.6-1.5,1.1l-2.9-13.3.9.4,2.5,11.6Z"/>
+        <polygon points="179.4 101.9 179.4 102.9 175.1 102.9 175.1 108.2 178.7 108.2 178.7 108.9 175.1 108.9 175.1 114.6 179.4 114.6 179.4 115.4 174.2 115.4 174.2 101.9 179.4 101.9"/>
+        <polygon points="225.7 101.9 225.7 102.9 221.4 102.9 221.4 108.2 225 108.2 225 108.9 221.4 108.9 221.4 114.6 225.7 114.6 225.7 115.4 220.5 115.4 220.5 101.9 225.7 101.9"/>
+        <path d="M79.2,107.9v-4.1h1.4c.9.6,1,5.1-1.4,4.1Z" fill="#111111"/>
+        <path d="M185.9,102.9c3.5-.3,4.2.2,3.8,3.7s-1.6,2.1-3.5,2l-.4-.3v-5.4Z" fill="#111111"/>
+        <polygon points="202 111.5 198.1 111.5 199.9 103.4 202 111.5" fill="#111111"/>
+      </svg>
+    </div>
+    <div class="header-right">
+      Funding Alignment Guide<br>
+      allergic2avg.com
+    </div>
+  </div>
+
+  <div class="doc-body">
+
+    <div class="intro-section">
+      <div class="accent-rule" style="margin-bottom: 14px;"></div>
+      <div class="doc-eyebrow">Budget & Funding Support</div>
+      <div class="doc-title">How This Program<br>Can Qualify for Funding</div>
+      <div class="doc-intro">
+        The Allergic II Average experience is built around a single principle: mentality is trainable. Every engagement is tailored to your campus — which means the program's focus, framing, and outcomes can be scoped to align with the funding sources available to your school. This document is a starting point, not a guarantee. Eligibility depends on your district's specific guidelines and how the engagement is structured. We work with you before the event to make that alignment as strong as possible.
+      </div>
+    </div>
+
+    <div class="section-label">Common Funding Sources</div>
+    <div class="funding-grid">
+
+      <div class="funding-card primary">
+        <div class="funding-card-left">
+          <div class="funding-tag">Federal — Most Common</div>
+          <div class="funding-name">Title I</div>
+          <div class="funding-sub">Improving Basic Programs<br>for Disadvantaged Students</div>
+        </div>
+        <div class="funding-card-right">
+          <div class="funding-body">Designed to support supplemental programming that raises achievement for students in low-income schools. Mindset, character, and ownership development directly align with Title I's academic and social-emotional support objectives.</div>
+          <div class="funding-caveat">Strong alignment for most campuses. No special framing required.</div>
+        </div>
+      </div>
+
+      <div class="funding-card">
+        <div class="funding-card-left">
+          <div class="funding-tag">Federal — Career Readiness</div>
+          <div class="funding-name">Perkins V</div>
+          <div class="funding-sub">Career & Technical<br>Education Act</div>
+        </div>
+        <div class="funding-card-right">
+          <div class="funding-body">Funds career and technical education. When the engagement is scoped around workforce readiness, professional mindset, and career identity — themes Matt regularly covers — the program can be positioned to align with Perkins objectives.</div>
+          <div class="funding-caveat">Alignment depends on program framing. Best confirmed in pre-event consultation.</div>
+        </div>
+      </div>
+
+      <div class="funding-card">
+        <div class="funding-card-left">
+          <div class="funding-tag">Local / Campus</div>
+          <div class="funding-name">Activities<br>& SEL</div>
+          <div class="funding-sub">Campus Activity Funds<br>· SEL Budget Lines</div>
+        </div>
+        <div class="funding-card-right">
+          <div class="funding-body">Student Activities funds support character development and enrichment programming. SEL budget lines are increasingly available at both district and campus levels for social-emotional learning initiatives — a natural fit for AIIA's core message.</div>
+          <div class="funding-caveat">Typically the most flexible and fastest to approve.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="doc-footer-group">
+      <div class="footer-meta">
+        <div class="footer-meta-text">Allergic II Average · Matt Le · Founder</div>
+        <div class="footer-meta-text">Page 1 of 2 — Continued overleaf</div>
+      </div>
+      <div class="doc-footer"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAGE 2 — Tailoring + CTA
+     ═══════════════════════════════════════ -->
+<div class="page">
+
+  <div class="doc-header">
+    <div class="header-logo-area">
+      <svg width="140" height="61" viewBox="0 0 263.4 115.5" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="129.5 0 129.5 96.2 110.3 96.2 110.3 67.2 57.8 67.2 84.8 48.2 110.3 48.2 110.3 23.3 33.6 76.7 42.3 76.7 69.6 95.9 0 95.9 0 76.9 110.7 0 129.5 0"/>
+        <path d="M193.8,95.7l27.2-19.2h8.8l-76.8-53.5v24.9h25.5l27,18.7v.4c0,.3-.3-.1-.4-.1h-52.2v28.9l-.4.4h-18.8V-.2h18.8l110.1,76.3c.2.1.6.6.6.8v18.5l-.4.4h-69.2Z"/>
+        <path d="M80.7,101.9c3.2.5,3.4,5.1,1.3,6.8,2.2,1.6.7,4.4,1.4,6.6h-2.1c-.8-1.9,1-5.9-2.2-5.5v5.5h-2.2v-13.4c1.2.1,2.6-.2,3.7,0ZM79.2,107.9c2.4,1,2.3-3.5,1.4-4h-1.4c0-.1,0,4,0,4Z"/>
+        <path d="M95,112.8c-.5,3.6-5.9,3.5-6.2,0s-.2-6.8,0-8.6.9-2.1,2-2.3c3.4-.5,4.4,1.5,4.2,4.5h-2.2s-.1-2.4-.1-2.4c-.5-.4-1.4-.4-1.8.2s-.5,8.3,0,9c2.6,1.2,1.7-1.6,1.8-3.2-1.3-.3-1-.9-1-2.1h3.1c-.2,1.5.2,3.4,0,4.9Z"/>
+        <path d="M37.1,102l2.2,13.4h-2.2s-.2-2.4-.2-2.4h-1.7s.3-1.9.3-1.9h1s-.8-6.2-.8-6.2l-1.6,10.2c-.2.7-1.3.3-1.9.4l1.9-13.4h3.1Z"/>
+        <path d="M114.4,106.5h-2.2s-.1-2.4-.1-2.4c-.3-.4-1.4-.4-1.7,0-.5.6-.5,8.2,0,9s1.2.6,1.8.2v-2.5c.1,0,.5-.4.5-.4h1.8c0,1.4.1,3.9-1.4,4.7s-4.6.2-4.9-2-.2-6.5,0-8.4,1.7-3.1,4-2.7,2.4,2.8,2.3,4.5Z"/>
+        <polygon points="71.5 101.9 71.5 103.9 67.9 103.9 67.9 107.7 70.8 107.8 70.8 109.6 67.9 109.6 67.9 113.4 71.5 113.4 71.5 115.4 65.7 115.4 65.7 101.9 71.5 101.9"/>
+        <polygon points="57.3 101.9 57.3 113.4 60.7 113.4 60.7 115.4 55.2 115.4 55.2 101.9 57.3 101.9"/>
+        <polygon points="46.5 101.9 46.5 113.4 50.1 113.4 50.1 115.4 44.6 115.4 44.6 101.9 46.5 101.9"/>
+        <path d="M102.7,115.4h-2.2v-13.4c.7,0,1.6-.3,2.2.4v13.1Z"/>
+        <path d="M129.1,101.9v13.4h-2.2v-13.1c.5-.6,1.4-.3,2.2-.4Z"/>
+        <path d="M137,115.4h-2.2v-13.4c.7,0,1.6-.3,2.2.4v13.1Z"/>
+        <path d="M185.2,101.9c2.3,0,5.2-.5,5.5,2.5s.1,3.5-1.7,4.7c2.7.5,1.2,4.3,1.9,6.2h-.9c-.7-3.4,1-6.6-4.1-6v6h-.7v-13.4ZM185.9,102.9v5.4l.4.3c1.8,0,3.3.1,3.5-2,.3-3.5-.3-4-3.8-3.7Z"/>
+        <path d="M214,109.4h-1.7s0-1,0-1h2.2c.6.2.5,2.8.4,3.5-.2,2.4-1,3.9-3.7,3.5s-1.7-.8-2-1.8c-.5-1.7-.5-8.5.1-10.1s1.1-1.3,1.5-1.4c2.9-.9,4.3,1.7,4.1,4.2h-1c.9-3.6-3.6-5.3-4.1-1.3s-.2,5.8,0,7.4,1.8,3.1,3.4,1.8.7-1,.7-1.1v-3.7Z"/>
+        <path d="M203.7,115.4h-.9s-.7-2.8-.7-2.8h-4.1s-.6,2.5-.6,2.5l-.8.2,3-13.4h.9s.3.4.3.4l2.9,13ZM202,111.5l-2-8.2-1.8,8.2h3.8Z"/>
+        <path d="M153.7,102l2.9,13.4-.9-.4-2.5-11.6c-.5,0-.4.5-.5.8-.7,2.4-.9,5-1.7,7.3h2.6s0,1,0,1h-2.9s-.5,2.7-.5,2.7l-.7.2,2.7-13,.3-.4h1Z"/>
+        <path d="M165,113.9l2.7-11.6.9-.4c-.9,4-1.5,8.2-2.6,12.2s-.1,1.6-1.5,1.1l-2.9-13.3.9.4,2.5,11.6Z"/>
+        <polygon points="179.4 101.9 179.4 102.9 175.1 102.9 175.1 108.2 178.7 108.2 178.7 108.9 175.1 108.9 175.1 114.6 179.4 114.6 179.4 115.4 174.2 115.4 174.2 101.9 179.4 101.9"/>
+        <polygon points="225.7 101.9 225.7 102.9 221.4 102.9 221.4 108.2 225 108.2 225 108.9 221.4 108.9 221.4 114.6 225.7 114.6 225.7 115.4 220.5 115.4 220.5 101.9 225.7 101.9"/>
+        <path d="M79.2,107.9v-4.1h1.4c.9.6,1,5.1-1.4,4.1Z" fill="#111111"/>
+        <path d="M185.9,102.9c3.5-.3,4.2.2,3.8,3.7s-1.6,2.1-3.5,2l-.4-.3v-5.4Z" fill="#111111"/>
+        <polygon points="202 111.5 198.1 111.5 199.9 103.4 202 111.5" fill="#111111"/>
+      </svg>
+    </div>
+    <div class="header-right">
+      Funding Alignment Guide<br>
+      allergic2avg.com
+    </div>
+  </div>
+
+  <div class="doc-body">
+
+    <div class="tailoring-section">
+      <div class="accent-rule" style="margin-bottom: 18px;"></div>
+      <div class="doc-eyebrow">How the Program Adapts</div>
+      <div class="doc-title" style="font-size:36px; margin-bottom: 20px;">How Tailoring<br>Supports Alignment</div>
+      <div class="tailoring-grid">
+        <div class="tailoring-item">
+          <div class="tailoring-dot"></div>
+          <div class="tailoring-text"><strong>Pre-event consultation:</strong> Matt works with your team before every engagement to understand your students, campus culture, and goals — and scopes the session accordingly.</div>
+        </div>
+        <div class="tailoring-item">
+          <div class="tailoring-dot"></div>
+          <div class="tailoring-text"><strong>Career readiness framing:</strong> For Perkins-eligible campuses, sessions can emphasize workforce mindset, professional identity, and career ownership — natural extensions of the AIIA message.</div>
+        </div>
+        <div class="tailoring-item">
+          <div class="tailoring-dot"></div>
+          <div class="tailoring-text"><strong>SEL language alignment:</strong> Core themes — ownership, resilience, internal motivation — map directly onto SEL competency frameworks used by most districts.</div>
+        </div>
+        <div class="tailoring-item">
+          <div class="tailoring-dot"></div>
+          <div class="tailoring-text"><strong>Post-event follow-up:</strong> We coordinate after the engagement, which can support documentation needs for reporting or grant compliance where applicable.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT MATT -->
+    <div class="about-section">
+      <div class="section-label">About Matt Le</div>
+      <div class="about-inner">
+        <div class="about-tag-col">
+          <div class="about-tag">Founder · Allergic II Average</div>
+          <div class="about-credentials">
+            <div class="about-credential">10+ Years Personal Development Work</div>
+            <div class="about-credential">Former University Educator</div>
+            <div class="about-credential">Speaker · Coach · Movement Builder</div>
+          </div>
+        </div>
+        <div class="about-body">
+          Matt Le has spent over a decade working inside schools, universities, and youth organizations — not as an outside voice, but as someone who has lived the gap between potential and performance. He built Allergic II Average around a single belief: that excellence isn't a talent, it's a decision made daily, and that decision can be taught. Every engagement is shaped by his background in education and personal development, which means administrators get a speaker who understands how schools work, what students actually need to hear, and how to make a session feel like something more than an assembly. Matt brings credibility, adaptability, and a track record of real impact — and he works with your team directly to make sure the experience earns its place in your calendar and your budget.
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-footer-group">
+      <div class="next-step">
+        <div class="next-step-left">
+          <div class="next-step-label">Questions About Your Budget?</div>
+          <div class="next-step-text">Note your funding situation when you reach out. We'll connect you directly with Matt or provide clarification by request.</div>
+        </div>
+        <div class="next-step-cta">allergic2avg.com</div>
+      </div>
+      <div class="disclaimer">
+        <div class="disclaimer-text">Funding eligibility varies by district, campus, and program configuration. This document is intended as a general alignment guide and does not constitute a guarantee of eligibility under any specific funding source. Consult your district's finance office or grants coordinator to confirm qualification for your specific engagement.</div>
+      </div>
+      <div class="footer-meta">
+        <div class="footer-meta-text">Allergic II Average · Matt Le · Founder</div>
+        <div class="footer-meta-text">Page 2 of 2 — Funding Alignment Reference</div>
+      </div>
+      <div class="doc-footer"></div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

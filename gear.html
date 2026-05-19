@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- email-obfuscation: off -->
+<link rel="icon" type="image/png" sizes="32x32" href="Pictures/favicon_32_png.png">
+<link rel="icon" type="image/png" sizes="64x64" href="Pictures/favicon_64_png.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Pictures/favicon_180_png.png">
+<link rel="icon" type="image/svg+xml" href="Pictures/favicon_svg.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gear — Allergic II Average</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #E8401C; --deep-red: #C5390E; --black: #111111;
+  --near-black: #1A1A1A; --panel: #1E1E1E; --white: #FFFFFF;
+  --fe-cream: #F0EDE6; --fe-warm: #FAF8F5; --fe-sand: #E2DBD0;
+  --fe-stone: #C8BFB2; --fe-pebble: #A09288; --fe-mid: #5A5248;
+  --fe-dark: #2E2824; --nav-h: 60px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--fe-warm); color: var(--fe-dark); font-family: 'Barlow', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h); background: rgba(17,17,17,0.98);
+  border-bottom: 2px solid var(--red);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; backdrop-filter: blur(10px);
+}
+.nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); text-decoration: none; }
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links li { display: flex; align-items: center; }
+.nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #999; text-decoration: none; transition: color 0.15s; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-book { color: var(--white) !important; background: var(--red); padding: 9px 28px; display: inline-flex; align-items: center; line-height: 1; }
+.nav-gear {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--white) !important; background: #2A2A2A;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 9px 22px; text-decoration: none; transition: background 0.15s; flex-shrink: 0;
+  display: inline-flex; align-items: center; line-height: 1;
+}
+.nav-gear:hover { background: #333333; border-color: rgba(255,255,255,0.25); }
+.nav-gear::after { display: none !important; }
+
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-hamburger { display: flex; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(17,17,17,0.99);
+    padding: 20px 24px 28px; gap: 0;
+    border-bottom: 2px solid var(--red); z-index: 199;
+  }
+  .nav-links.open li { border-bottom: 1px solid rgba(255,255,255,0.06); display: block; }
+  .nav-links.open a { display: block; padding: 14px 0; color: rgba(255,255,255,0.7); font-size: 13px; }
+  .nav-links.open .nav-book { display: block; margin-top: 12px; text-align: center; padding: 14px 28px; background: var(--red); }
+  .nav-links.open .nav-gear { display: block; text-align: center; padding: 14px 28px; background: #2A2A2A; border: 1px solid rgba(255,255,255,0.15); margin-top: 8px; }
+  .context-inner { grid-template-columns: 1fr; gap: 32px; }
+  .shop-inner { padding: 0 24px; }
+  .product-grid { grid-template-columns: 1fr 1fr; }
+  .gear-cta-inner { grid-template-columns: 1fr; text-align: center; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+.gear-hero {
+  padding-top: calc(var(--nav-h) + 80px);
+  padding-bottom: 80px;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+.gear-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 80% 50%, rgba(232,64,28,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.gear-hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.gear-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: block; }
+.gear-headline { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(44px, 6vw, 76px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.95; color: var(--white); margin-bottom: 24px; }
+.gear-subhead { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 36px; }
+.gear-subhead strong { color: rgba(255,255,255,0.85); }
+
+.gear-event-note {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--red);
+  padding: 16px 20px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+}
+.gear-event-note strong { color: rgba(255,255,255,0.8); }
+.gear-event-note a { color: var(--red); text-decoration: none; }
+
+.gear-hero-photos {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.gear-photo { overflow: hidden; background: var(--panel); }
+.gear-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gear-photo.tall { aspect-ratio: 2/3; }
+.gear-photo.square { aspect-ratio: 1; }
+
+/* CONTEXT STRIP */
+.context-strip {
+  background: var(--near-black);
+  padding: 48px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.context-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 48px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
+}
+.context-item { text-align: center; }
+.context-icon {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 8px;
+}
+.context-title { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); margin-bottom: 6px; }
+.context-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+/* SHOPIFY EMBED ZONE */
+.shop-section { padding: 80px 0; background: var(--fe-warm); }
+.shop-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.shop-header { display: flex; justify-content: space-between; align-items: end; margin-bottom: 40px; }
+.shop-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 4vw, 48px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fe-dark); }
+.shop-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; display: block; }
+.shop-link { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fe-mid); text-decoration: none; transition: color 0.15s; }
+.shop-link:hover { color: var(--red); }
+
+/* Zone labels */
+.shop-zone { margin-bottom: 60px; }
+.shop-zone-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--fe-pebble); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 16px;
+}
+.shop-zone-label::after { content: ''; flex: 1; height: 1px; background: var(--fe-sand); }
+
+/* Headwear grid — 3 individual product embeds side by side */
+.hat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Collection embeds — let Shopify render its grid, just constrain the wrapper */
+.collection-embed { width: 100%; overflow: hidden; }
+
+/* Sticky shop nav */
+.shop-subnav {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 100;
+  background: var(--fe-warm);
+  border-bottom: 1px solid var(--fe-sand);
+  display: none;
+}
+.shop-subnav.visible { display: block; }
+.shop-subnav-wrap {
+  position: relative;
+  max-width: 1200px; margin: 0 auto;
+}
+/* Scroll hint — blurred right edge with arrow, only on mobile */
+.shop-subnav-wrap::after {
+  content: '›';
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--fe-mid);
+  background: linear-gradient(to right, transparent, var(--fe-warm) 60%);
+  pointer-events: none;
+  opacity: 1; transition: opacity 0.3s;
+}
+.shop-subnav-wrap.scrolled-end::after { opacity: 0; }
+@media (min-width: 901px) { .shop-subnav-wrap::after { display: none; } }
+.shop-subnav-inner {
+  padding: 12px 48px;
+  display: flex; gap: 8px; align-items: center;
+  overflow-x: auto; white-space: nowrap;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.shop-subnav-inner::-webkit-scrollbar { display: none; }
+@media (max-width: 900px) {
+  .shop-subnav-inner { padding: 12px 20px 12px 20px; padding-right: 48px; }
+}
+.shop-subnav-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--fe-mid); background: transparent;
+  border: 1px solid var(--fe-stone);
+  padding: 6px 14px; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+.shop-subnav-tag:hover,
+.shop-subnav-tag.active {
+  background: var(--red); color: var(--white);
+  border-color: var(--red);
+}
+
+/* CTA */
+.gear-cta { background: var(--black); padding: 80px 0; }
+.gear-cta-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.gear-cta-text h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.05; color: var(--white); margin-bottom: 10px; }
+.gear-cta-text p { font-size: 15px; color: rgba(255,255,255,0.45); }
+.btn-primary { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); background: var(--red); padding: 16px 36px; text-decoration: none; display: inline-block; transition: background 0.15s; flex-shrink: 0; }
+.btn-primary:hover { background: var(--deep-red); }
+
+footer { background: var(--black); border-top: 1px solid #1e1e1e; }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 48px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
+.footer-logo span { color: var(--red); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.35); }
+.footer-nav-label, .footer-contact-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 14px; }
+.footer-nav ul { list-style: none; }
+.footer-nav li { margin-bottom: 8px; }
+.footer-nav a { font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-contact-link { font-size: 14px; color: var(--red); text-decoration: none; display: block; }
+.footer-social { display: flex; gap: 16px; margin-top: 16px; }
+.footer-social a { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bar { background: var(--red); height: 4px; }
+.footer-credit {
+  background: #132F4A;
+  padding: 18px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 2px solid rgba(232,64,28,0.45);
+}
+.footer-credit-brand {
+  font-family: 'DM Serif Display', 'Barlow Condensed', serif;
+  font-size: 16px;
+  color: #FFFFFF;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.15s;
+}
+.footer-credit-brand:hover { color: rgba(255,255,255,0.7); }
+.footer-credit-meta {
+  font-family: 'DM Sans', 'Barlow', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.03em;
+  text-align: right;
+}
+@media (max-width: 900px) {
+  .footer-credit { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .footer-credit-meta { text-align: left; }
+}
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+@media (max-width: 900px) {
+  /* ── Nav */
+  nav { padding: 0 20px; }
+
+  /* ── Gear hero */
+  .gear-hero { padding-top: calc(var(--nav-h) + 40px); padding-bottom: 40px; }
+  .gear-hero-inner {
+    display: block;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .gear-hero-photos {
+    display: block;
+    width: 100%;
+    margin-top: 28px;
+  }
+  /* Show only first 2 photos on mobile */
+  .gear-hero-photos .gear-photo:nth-child(3),
+  .gear-hero-photos .gear-photo:nth-child(4) { display: none; }
+  /* All photos: square, full width, top-aligned */
+  .gear-photo {
+    width: 100% !important;
+    aspect-ratio: 1/1 !important;
+    margin-bottom: 10px;
+  }
+  .gear-photo img { object-fit: cover; object-position: top !important; }
+
+  /* ── Context strip */
+  .context-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 20px;
+  }
+
+  /* ── Shop section */
+  .shop-inner { padding: 0 20px; }
+  .shop-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hat-grid { grid-template-columns: 1fr; }
+
+  /* ── Gear CTA */
+  .gear-cta-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  /* ── Footer */
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 36px 20px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:32px; display:block;"></a>
+  <ul class="nav-links" id="nav-links-gear">
+    <li><a href="index.html#movement">The Movement</a></li>
+    <li><a href="index.html#experience">The Experience</a></li>
+    <li><a href="movement-map.html">The Reach</a></li>
+    <li><a href="gear.html" class="nav-gear active">The Gear</a></li>
+    <li><a href="contact.html" class="nav-book">Book Matt</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger-gear" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- GEAR HERO -->
+<section class="gear-hero">
+  <div class="gear-hero-inner">
+    <div>
+      <span class="gear-eyebrow">The Uniform of the Movement</span>
+      <h1 class="gear-headline">The Gear</h1>
+      <p class="gear-subhead">Every piece of A2A apparel is a <strong>daily declaration</strong>, a wearable reminder of the internal commitment a student made in that room. This is what the movement looks like when it walks out the door.</p>
+      <div class="gear-event-note">
+        <strong>For event clients:</strong> Premium A2A apparel is included standard in every engagement. It's part of the program, not an add-on. Shop here to restock or join the movement independently. <a href="contact.html">Book an engagement →</a>
+      </div>
+    </div>
+    <div class="gear-hero-photos">
+      <div class="gear-photo tall"><img src="Pictures/woman_kid.jpg" alt="AIIA community" style="object-position:top;"></div>
+      <div class="gear-photo tall"><img src="Pictures/Guadalupe_peak.jpg" alt="Guadalupe Peak" style="object-position:top;"></div>
+      <div class="gear-photo square"><img src="Pictures/kids_school_shorter.png" alt="Students at school" style="object-position:top;"></div>
+      <div class="gear-photo square"><img src="Pictures/men_school.png" alt="Men at school" style="object-position:top;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXT STRIP -->
+<div class="context-strip">
+  <div class="context-inner">
+    <div class="context-item reveal">
+      <div class="context-icon">The Standard</div>
+      <div class="context-title">Included in Every Engagement</div>
+      <div class="context-desc">Premium A2A apparel ships with every speaking engagement, for every student in the room, not a select few.</div>
+    </div>
+    <div class="context-item reveal reveal-delay-1">
+      <div class="context-icon">The Purpose</div>
+      <div class="context-title">Worn, Not Collected</div>
+      <div class="context-desc">The gear is a mechanic of the program. Students wear it the next day, and the day after that. The movement doesn't end when the mic goes off.</div>
+    </div>
+    <div class="context-item reveal reveal-delay-2">
+      <div class="context-icon">Open to All</div>
+      <div class="context-title">Join Independently</div>
+      <div class="context-desc">You don't have to attend an event to be part of the movement. Shop here and wear your refusal to be average every day.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY SHOP NAV — built dynamically by JS -->
+<div class="shop-subnav" id="shop-subnav">
+  <div class="shop-subnav-wrap" id="shop-subnav-wrap">
+    <div class="shop-subnav-inner" id="shop-subnav-inner"></div>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<section class="shop-section" id="shop-section">
+  <div class="shop-inner">
+    <div class="shop-header">
+      <div>
+        <span class="shop-eyebrow">The Collection</span>
+        <div class="shop-title">Shop the Gear</div>
+      </div>
+      <a href="#" class="shop-link">View full store →</a>
+    </div>
+
+    <!-- ZONE 1: HEADWEAR — collection embed -->
+    <div class="shop-zone" id="zone-headwear">
+      <div class="shop-zone-label">Headwear</div>
+      <div class="collection-embed">
+        <div id='collection-component-1776376223922'></div>
+      </div>
+    </div>
+
+    <!-- ZONE 2: TEES — collection embeds -->
+    <div class="shop-zone" id="zone-classic-tees">
+      <div class="shop-zone-label">Classic Tees</div>
+      <div class="collection-embed">
+        <div id='collection-component-1776375646905'></div>
+      </div>
+    </div>
+
+    <div class="shop-zone" id="zone-harmonia-tees">
+      <div class="shop-zone-label">Harmonia Tees</div>
+      <div class="collection-embed">
+        <div id='collection-component-1776375715921'></div>
+      </div>
+    </div>
+
+    <div class="shop-zone" id="zone-create-collection">
+      <div class="shop-zone-label">Create Collection</div>
+      <div class="collection-embed">
+        <div id='collection-component-1776375665533'></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GEAR CTA — BOOK -->
+<section class="gear-cta">
+  <div class="gear-cta-inner">
+    <div class="gear-cta-text">
+      <h2 class="reveal">Want gear for your whole campus?</h2>
+      <p class="reveal">Book an engagement and every student walks out with premium A2A apparel, included standard, no extra line item.</p>
+    </div>
+    <a href="contact.html" class="btn-primary reveal">Book the Experience</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="index.html"><img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:28px; display:block; margin-bottom:10px;"></a>
+      <div class="footer-tagline">Excellence is an inner construction project.</div>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-nav-label">Navigate</div>
+      <ul>
+        <li><a href="index.html#experience">The Experience</a></li>
+        <li><a href="index.html#movement">The Movement</a></li>
+        <li><a href="gear.html">The Gear</a></li>
+        <li><a href="movement-map.html">The Reach</a></li>
+        <li><a href="contact.html">Start the Conversation</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <div class="footer-contact-label">Booking</div>
+      <a href="mailto:booking@allergic2avg.com" class="footer-contact-link">booking@allergic2avg.com</a>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/allergic2avg/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@allergic2avg" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/allergic2avg/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-credit">
+    <a href="https://bowierg.com" target="_blank" rel="noopener" class="footer-credit-brand">Bowie Research Group</a>
+    <div class="footer-credit-meta">Research-driven consulting · Site by BRG</div>
+  </div>
+</footer>
+
+<script>
+const hamburgerGear = document.getElementById('hamburger-gear');
+const navLinksGear = document.getElementById('nav-links-gear');
+hamburgerGear.addEventListener('click', (e) => { e.stopPropagation(); navLinksGear.classList.toggle('open'); });
+navLinksGear.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinksGear.classList.remove('open')));
+document.addEventListener('click', (e) => {
+  if (!navLinksGear.contains(e.target) && !hamburgerGear.contains(e.target)) navLinksGear.classList.remove('open');
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+<!-- ─── STICKY SHOP NAV JS ─── -->
+<script>
+(function () {
+  const subnav = document.getElementById('shop-subnav');
+  const subnavWrap = document.getElementById('shop-subnav-wrap');
+  const subnavInner = document.getElementById('shop-subnav-inner');
+  const shopSection = document.getElementById('shop-section');
+  const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 60;
+
+  // Build tags dynamically from shop-zone-label elements
+  const zones = document.querySelectorAll('.shop-zone');
+  zones.forEach(zone => {
+    const label = zone.querySelector('.shop-zone-label');
+    if (!label || !zone.id) return;
+    const tag = document.createElement('a');
+    tag.className = 'shop-subnav-tag';
+    tag.textContent = label.textContent.trim();
+    tag.href = '#' + zone.id;
+    tag.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.getElementById(zone.id);
+      const offset = target.getBoundingClientRect().top + window.scrollY - (navH * 2 + 8);
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    });
+    subnavInner.appendChild(tag);
+  });
+
+  // Fade arrow when scrolled to end
+  subnavInner.addEventListener('scroll', () => {
+    const atEnd = subnavInner.scrollLeft + subnavInner.clientWidth >= subnavInner.scrollWidth - 4;
+    subnavWrap.classList.toggle('scrolled-end', atEnd);
+  }, { passive: true });
+
+  // Show/hide subnav based on shop section visibility
+  const shopObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      subnav.classList.toggle('visible', e.isIntersecting);
+    });
+  }, { rootMargin: `-${navH}px 0px 0px 0px`, threshold: 0 });
+  shopObs.observe(shopSection);
+
+  // Highlight active tag based on scroll position
+  const tags = subnavInner.querySelectorAll('.shop-subnav-tag');
+  const zoneEls = Array.from(zones);
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + navH * 2 + 16;
+    let activeIdx = 0;
+    zoneEls.forEach((zone, i) => {
+      if (zone.getBoundingClientRect().top + window.scrollY <= scrollY) activeIdx = i;
+    });
+    tags.forEach((tag, i) => tag.classList.toggle('active', i === activeIdx));
+  }, { passive: true });
+})();
+</script>
+
+<!-- ─── SHOPIFY BUY BUTTON EMBEDS ─── -->
+<script type="text/javascript">
+/*<![CDATA[*/
+(function () {
+  var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+  if (window.ShopifyBuy) {
+    if (window.ShopifyBuy.UI) { ShopifyBuyInit(); } else { loadScript(); }
+  } else { loadScript(); }
+  function loadScript() {
+    var script = document.createElement('script');
+    script.async = true; script.src = scriptURL;
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
+    script.onload = ShopifyBuyInit;
+  }
+  function ShopifyBuyInit() {
+    var client = ShopifyBuy.buildClient({
+      domain: 'allergic-2-average.myshopify.com',
+      storefrontAccessToken: '4c501de9c34cd50135b8edba016e097a',
+    });
+    ShopifyBuy.UI.onReady(client).then(function (ui) {
+
+      // ── Headwear Collection
+      ui.createComponent('collection', {
+        id: '350674439',
+        node: document.getElementById('collection-component-1776376223922'),
+        moneyFormat: '%24%7B%7Bamount%7D%7D',
+        options: {"product":{"styles":{"product":{"@media (min-width: 601px)":{"max-width":"calc(25% - 20px)","margin-left":"20px","margin-bottom":"50px","width":"calc(25% - 20px)"}},"img":{"height":"calc(100% - 15px)","position":"absolute","left":"0","right":"0","top":"0"},"imgWrapper":{"padding-top":"calc(75% + 15px)","position":"relative","height":"0"},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"button":"Add to cart"}},"productSet":{"styles":{"products":{"@media (min-width: 601px)":{"margin-left":"-20px"}}}},"modalProduct":{"contents":{"img":false,"imgWithCarousel":true,"button":false,"buttonWithQuantity":true},"styles":{"product":{"@media (min-width: 601px)":{"max-width":"100%","margin-left":"0px","margin-bottom":"0px"}},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"button":"Add to cart"}},"option":{},"cart":{"styles":{"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"total":"Subtotal","button":"Checkout"}},"toggle":{"styles":{"toggle":{"background-color":"#e8401c",":hover":{"background-color":"#d13a19"},":focus":{"background-color":"#d13a19"}}}}}
+      });
+
+      // ── Classic Tees Collection
+      ui.createComponent('collection', {
+        id: '297601400961',
+        node: document.getElementById('collection-component-1776375646905'),
+        moneyFormat: '%24%7B%7Bamount%7D%7D',
+        options: {"product":{"styles":{"product":{"@media (min-width: 601px)":{"max-width":"calc(25% - 20px)","margin-left":"20px","margin-bottom":"50px","width":"calc(25% - 20px)"}},"img":{"height":"calc(100% - 15px)","position":"absolute","left":"0","right":"0","top":"0"},"imgWrapper":{"padding-top":"calc(75% + 15px)","position":"relative","height":"0"},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"buttonDestination":"modal","contents":{"options":false},"text":{"button":"View product"}},"productSet":{"styles":{"products":{"@media (min-width: 601px)":{"margin-left":"-20px"}}}},"modalProduct":{"contents":{"img":false,"imgWithCarousel":true,"button":false,"buttonWithQuantity":true},"styles":{"product":{"@media (min-width: 601px)":{"max-width":"100%","margin-left":"0px","margin-bottom":"0px"}},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"button":"Add to cart"}},"option":{},"cart":{"styles":{"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"total":"Subtotal","button":"Checkout"}},"toggle":{"styles":{"toggle":{"background-color":"#e8401c",":hover":{"background-color":"#d13a19"},":focus":{"background-color":"#d13a19"}}}}}
+      });
+
+      // ── Harmonia Tees Collection
+      ui.createComponent('collection', {
+        id: '297640067201',
+        node: document.getElementById('collection-component-1776375715921'),
+        moneyFormat: '%24%7B%7Bamount%7D%7D',
+        options: {"product":{"styles":{"product":{"@media (min-width: 601px)":{"max-width":"calc(25% - 20px)","margin-left":"20px","margin-bottom":"50px","width":"calc(25% - 20px)"}},"img":{"height":"calc(100% - 15px)","position":"absolute","left":"0","right":"0","top":"0"},"imgWrapper":{"padding-top":"calc(75% + 15px)","position":"relative","height":"0"},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"buttonDestination":"modal","contents":{"options":false},"text":{"button":"View product"}},"productSet":{"styles":{"products":{"@media (min-width: 601px)":{"margin-left":"-20px"}}}},"modalProduct":{"contents":{"img":false,"imgWithCarousel":true,"button":false,"buttonWithQuantity":true},"styles":{"product":{"@media (min-width: 601px)":{"max-width":"100%","margin-left":"0px","margin-bottom":"0px"}},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"button":"Add to cart"}},"option":{},"cart":{"styles":{"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"total":"Subtotal","button":"Checkout"}},"toggle":{"styles":{"toggle":{"background-color":"#e8401c",":hover":{"background-color":"#d13a19"},":focus":{"background-color":"#d13a19"}}}}}
+      });
+
+      // ── Create Collection
+      ui.createComponent('collection', {
+        id: '161358151785',
+        node: document.getElementById('collection-component-1776375665533'),
+        moneyFormat: '%24%7B%7Bamount%7D%7D',
+        options: {"product":{"styles":{"product":{"@media (min-width: 601px)":{"max-width":"calc(25% - 20px)","margin-left":"20px","margin-bottom":"50px","width":"calc(25% - 20px)"}},"img":{"height":"calc(100% - 15px)","position":"absolute","left":"0","right":"0","top":"0"},"imgWrapper":{"padding-top":"calc(75% + 15px)","position":"relative","height":"0"},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"buttonDestination":"modal","contents":{"options":false},"text":{"button":"View product"}},"productSet":{"styles":{"products":{"@media (min-width: 601px)":{"margin-left":"-20px"}}}},"modalProduct":{"contents":{"img":false,"imgWithCarousel":true,"button":false,"buttonWithQuantity":true},"styles":{"product":{"@media (min-width: 601px)":{"max-width":"100%","margin-left":"0px","margin-bottom":"0px"}},"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"button":"Add to cart"}},"option":{},"cart":{"styles":{"button":{":hover":{"background-color":"#d13a19"},"background-color":"#e8401c",":focus":{"background-color":"#d13a19"}}},"text":{"total":"Subtotal","button":"Checkout"}},"toggle":{"styles":{"toggle":{"background-color":"#e8401c",":hover":{"background-color":"#d13a19"},":focus":{"background-color":"#d13a19"}}}}}
+      });
+
+    });
+  }
+})();
+/*]]>*/
+</script>
+
+</body>
+</html>

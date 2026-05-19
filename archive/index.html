@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- email-obfuscation: off -->
+<link rel="icon" type="image/png" sizes="32x32" href="Pictures/favicon_32_png.png">
+<link rel="icon" type="image/png" sizes="64x64" href="Pictures/favicon_64_png.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Pictures/favicon_180_png.png">
+<link rel="icon" type="image/svg+xml" href="Pictures/favicon_svg.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allergic II Average — Matt Le</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:        #E8401C;
+  --deep-red:   #C5390E;
+  --black:      #111111;
+  --near-black: #1A1A1A;
+  --panel:      #1E1E1E;
+  --white:      #FFFFFF;
+  --fe-cream:   #F0EDE6;
+  --fe-warm:    #FAF8F5;
+  --fe-sand:    #E2DBD0;
+  --fe-stone:   #C8BFB2;
+  --fe-pebble:  #A09288;
+  --fe-mid:     #5A5248;
+  --fe-dark:    #2E2824;
+  --nav-h:      60px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h);
+  background: rgba(17,17,17,0.97);
+  border-bottom: 2px solid var(--red);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; backdrop-filter: blur(10px);
+}
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--white); text-decoration: none; flex-shrink: 0;
+}
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links li { display: flex; align-items: center; }
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #777; text-decoration: none; transition: color 0.15s;
+  position: relative;
+}
+.nav-links a:not(.nav-book) { padding-bottom: 2px; }
+.nav-links a:not(.nav-book)::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 2px; background: var(--red); transition: width 0.25s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a.active { color: var(--white); }
+.nav-links a.active:not(.nav-book)::after { width: 100%; }
+.nav-book {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--white) !important; background: var(--red);
+  padding: 9px 28px; text-decoration: none; transition: background 0.15s; flex-shrink: 0;
+  display: inline-flex; align-items: center; line-height: 1;
+}
+.nav-book:hover { background: var(--deep-red); }
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+/* ─── SHARED ─── */
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 12px; display: block;
+}
+.btn-primary {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--white); background: var(--red); padding: 16px 36px;
+  text-decoration: none; display: inline-block; transition: background 0.15s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--deep-red); transform: translateY(-1px); }
+.btn-secondary {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--white); background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.3); padding: 16px 36px;
+  text-decoration: none; display: inline-block; transition: border-color 0.15s;
+}
+.btn-secondary:hover { border-color: var(--white); }
+.btn-primary-dark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--white); background: var(--black); padding: 16px 36px;
+  text-decoration: none; display: inline-block; transition: background 0.15s;
+}
+.btn-primary-dark:hover { background: var(--near-black); }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; height: 100vh; min-height: 640px;
+  display: flex; align-items: center; overflow: hidden;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a0e0a 0%, #2a1208 40%, #1a0806 100%);
+}
+.hero-video-wrap video {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 100%; min-height: 100%;
+  width: auto; height: auto;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* Play button overlay — shown only when autoplay is blocked */
+.hero-play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.hero-play-btn.visible { display: flex; }
+.hero-play-icon {
+  width: 72px; height: 72px;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.hero-play-icon::after {
+  content: '';
+  display: block;
+  width: 0; height: 0;
+  margin-left: 6px;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 22px solid rgba(255,255,255,0.9);
+}
+.hero-play-btn:hover .hero-play-icon {
+  background: rgba(232,64,28,0.7);
+  border-color: var(--red);
+}
+.hero-play-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse 55% 60% at 72% 52%, rgba(232,64,28,0.28) 0%, transparent 65%),
+    linear-gradient(to right, rgba(17,17,17,0.88) 0%, rgba(17,17,17,0.55) 50%, rgba(17,17,17,0.2) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 48px; padding-top: var(--nav-h);
+}
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 20px;
+  opacity: 0; transform: translateY(14px); animation: fadeUp 0.6s 0.2s forwards;
+}
+.hero-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(52px, 7.5vw, 96px); font-weight: 900;
+  text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.95;
+  color: var(--white); max-width: 760px; margin-bottom: 26px;
+  opacity: 0; transform: translateY(18px); animation: fadeUp 0.6s 0.35s forwards;
+}
+.hero-headline em { font-style: italic; color: var(--red); }
+.hero-subhead {
+  font-size: 18px; color: rgba(255,255,255,0.7);
+  max-width: 420px; margin-bottom: 42px; line-height: 1.6;
+  opacity: 0; transform: translateY(14px); animation: fadeUp 0.6s 0.5s forwards;
+}
+.hero-ctas {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; transform: translateY(14px); animation: fadeUp 0.6s 0.65s forwards;
+}
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%); z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeUp 0.5s 1.1s forwards;
+}
+.hero-scroll-line {
+  width: 1px; height: 36px;
+  background: linear-gradient(to bottom, var(--red), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+.hero-scroll span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.35);
+}
+
+/* ─── MOVEMENT — full panels from movement.html ─── */
+#movement {
+  scroll-margin-top: var(--nav-h);
+}
+
+/* Story hero panel (warm/light) */
+.story-hero {
+  padding: 100px 0;
+  background: var(--fe-warm);
+  color: var(--fe-dark);
+  position: relative; overflow: hidden;
+}
+.story-hero::before {
+  content: 'AIIA';
+  position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 300px; font-weight: 900; letter-spacing: -0.05em;
+  color: rgba(0,0,0,0.04); pointer-events: none; line-height: 1; user-select: none;
+}
+.story-hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.story-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: block; }
+.story-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(48px, 6vw, 80px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.04em; line-height: 0.95; color: var(--fe-dark); margin-bottom: 28px;
+}
+.story-intro { font-size: 18px; color: var(--fe-mid); line-height: 1.7; max-width: 460px; }
+.story-intro strong { color: var(--fe-dark); }
+.story-photo-placeholder {
+  width: 100%; aspect-ratio: 4/5; overflow: hidden; background: var(--fe-sand);
+}
+.story-photo-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Story body panel (dark) */
+.story-body { background: var(--black); padding: 100px 0; }
+.story-grid {
+  display: grid; grid-template-columns: 220px 1fr; gap: 80px; align-items: start;
+}
+.story-sidebar-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 20px;
+}
+.story-stat { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.story-stat:last-child { border-bottom: none; }
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px; font-weight: 900; color: var(--white); line-height: 1; letter-spacing: -0.02em; margin-bottom: 4px;
+}
+.stat-num span { color: var(--red); }
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.45); }
+.story-content p { font-size: 17px; color: rgba(255,255,255,0.7); line-height: 1.75; margin-bottom: 24px; }
+.story-content p strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+.story-content h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--white); margin-top: 48px; margin-bottom: 16px;
+}
+.pull-quote { border-left: 3px solid var(--red); padding-left: 28px; margin: 36px 0; }
+.pull-quote p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(22px, 3vw, 32px); font-weight: 700; font-style: italic;
+  line-height: 1.3; color: rgba(255,255,255,0.9);
+}
+
+/* Philosophy / tenets panel (warm/light) */
+.philosophy-panel {
+  background: var(--fe-warm); color: var(--fe-dark); padding: 100px 0;
+}
+.phil-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; display: block; }
+.phil-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 5vw, 60px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.06em; line-height: 1; color: var(--fe-dark); margin-bottom: 56px;
+}
+.tenets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.tenet { background: var(--fe-cream); padding: 40px 32px; position: relative; }
+.tenet::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--fe-sand); transition: background 0.2s;
+}
+.tenet:hover::before { background: var(--red); }
+.tenet-num { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 900; color: rgba(232,64,28,0.15); line-height: 1; margin-bottom: 16px; }
+.tenet-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fe-dark); margin-bottom: 10px; }
+.tenet-desc { font-size: 14px; color: var(--fe-mid); line-height: 1.65; }
+
+/* Credentials strip */
+.credentials-strip { background: var(--near-black); padding: 48px 0; }
+.cred-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.cred-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+.cred-items { display: flex; flex-wrap: wrap; gap: 12px; }
+.cred-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.08); padding: 8px 16px;
+}
+
+/* ─── EXPERIENCE — full panels from experience.html ─── */
+#experience {
+  scroll-margin-top: var(--nav-h);
+}
+
+/* Experience hero panel */
+.exp-hero {
+  background: var(--near-black); padding: 100px 0;
+  position: relative; overflow: hidden;
+}
+.exp-hero::after {
+  content: ''; position: absolute; right: -100px; top: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(232,64,28,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.exp-hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.exp-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: block; }
+.exp-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(42px, 5.5vw, 72px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.05em; line-height: 0.95; margin-bottom: 24px;
+}
+.exp-subhead { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+.exp-photo-placeholder {
+  width: 100%; aspect-ratio: 3/4; overflow: hidden; background: var(--panel);
+}
+.exp-photo-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Philosophy section */
+.exp-philosophy { background: var(--black); padding: 100px 0; }
+.phil-grid {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start;
+}
+.phil-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.06em; line-height: 1; color: var(--white);
+}
+.phil-pull-dark {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(26px, 3.5vw, 40px); font-weight: 700; font-style: italic; line-height: 1.2;
+  color: rgba(255,255,255,0.9); border-left: 3px solid var(--red);
+  padding-left: 28px; margin-bottom: 36px;
+}
+.phil-body-dark { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.75; }
+.phil-body-dark p { margin-bottom: 18px; }
+.phil-body-dark strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+/* Modules section */
+.exp-modules { background: var(--near-black); padding: 100px 0; }
+.modules-header {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 56px;
+}
+.modules-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.06em; line-height: 1;
+}
+.modules-note { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.7; padding-bottom: 4px; }
+.modules-note strong { color: rgba(255,255,255,0.8); }
+.modules-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.module-tile { background: var(--panel); padding: 32px 24px; }
+.module-tile.core { background: #1e0d07; border-top: 2px solid var(--red); }
+.module-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 3px 8px; margin-bottom: 16px; display: inline-block;
+}
+.badge-core { background: var(--red); color: var(--white); }
+.badge-mod { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.5); }
+.module-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--white); margin-bottom: 10px;
+}
+.module-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+/* Formats section */
+.exp-formats { background: var(--black); padding: 100px 0; }
+
+/* ─── CORPORATE / BEYOND CAMPUS PANEL ─── */
+.exp-corporate { background: var(--near-black); padding: 100px 0; }
+.corporate-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.corporate-left {}
+.corporate-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: block; }
+.corporate-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.95; color: var(--white); margin-bottom: 24px; }
+.corporate-body { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.75; margin-bottom: 28px; }
+.corporate-body strong { color: rgba(255,255,255,0.85); }
+.corporate-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.corporate-card {
+  background: var(--panel); padding: 28px 24px;
+  border-top: 2px solid transparent;
+}
+.corporate-card.featured { border-top-color: var(--red); }
+.corporate-card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); margin-bottom: 10px; }
+.corporate-card-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+/* ─── MENTORSHIP PANEL ─── */
+.exp-mentorship { background: var(--black); padding: 100px 0; }
+.mentorship-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.mentorship-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: block; }
+.mentorship-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 4vw, 52px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; line-height: 0.95; color: var(--white); margin-bottom: 24px; }
+.mentorship-body { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.75; margin-bottom: 28px; }
+.mentorship-body strong { color: rgba(255,255,255,0.85); }
+.mentorship-pull {
+  border-left: 3px solid var(--red); padding-left: 24px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700;
+  font-style: italic; color: rgba(255,255,255,0.75); line-height: 1.4;
+  margin-bottom: 32px;
+}
+.mentorship-items { list-style: none; }
+.mentorship-items li {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65;
+  padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.mentorship-items li::before { content: '↗'; color: var(--red); font-size: 11px; flex-shrink: 0; margin-top: 3px; }
+.mentorship-items li strong { color: rgba(255,255,255,0.85); }
+.formats-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.06em; line-height: 1; margin-bottom: 56px;
+}
+.formats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.format-card { border: 1px solid rgba(255,255,255,0.08); padding: 40px 32px; position: relative; }
+.format-card.recommended { border-color: var(--red); }
+.recommended-tag {
+  position: absolute; top: -1px; right: 24px;
+  background: var(--red); font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--white); padding: 4px 10px;
+}
+.format-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;
+}
+.format-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 24px; }
+.format-includes { list-style: none; margin-bottom: 28px; }
+.format-includes li {
+  font-size: 13px; color: rgba(255,255,255,0.6);
+  padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.format-includes li::before { content: '↗'; color: var(--red); font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+.format-includes li strong { color: rgba(255,255,255,0.85); }
+
+/* Investment section */
+.exp-investment { background: var(--near-black); padding: 100px 0; }
+.invest-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.06em; line-height: 1; margin-bottom: 56px;
+}
+.invest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.invest-pricing { background: var(--panel); padding: 48px 40px; border-top: 3px solid var(--red); }
+.invest-amount {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 64px; font-weight: 900; letter-spacing: -0.02em;
+  color: var(--white); line-height: 1; margin-bottom: 4px;
+}
+.invest-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 32px;
+}
+.invest-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 28px 0; }
+.invest-included-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 16px;
+}
+.invest-list { list-style: none; }
+.invest-list li {
+  font-size: 14px; color: rgba(255,255,255,0.7);
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.invest-list li::before { content: '✓'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+.invest-list li strong { color: var(--white); }
+.invest-funding { background: #0d1810; border: 1px solid rgba(255,255,255,0.06); padding: 40px; }
+.funding-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px;
+}
+.funding-body { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 24px; }
+.funding-body strong { color: rgba(255,255,255,0.85); }
+.funding-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.funding-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); padding: 6px 14px;
+}
+.funding-download {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--red); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: gap 0.2s;
+}
+.funding-download:hover { gap: 14px; }
+
+/* Testimonials section */
+.exp-testimonials { background: var(--black); padding: 100px 0; }
+.test-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.06em; line-height: 1; margin-bottom: 56px;
+}
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.test-card { border: 1px solid rgba(255,255,255,0.07); padding: 32px; }
+.test-quote { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+.test-attr {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+.test-attr strong { color: rgba(255,255,255,0.6); }
+
+/* ─── GEAR BRIDGE ─── */
+.gear-bridge { background: var(--fe-warm); color: var(--fe-dark); padding: 100px 0; }
+.gear-bridge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.gear-bridge-eyebrow { color: var(--red); }
+.gear-bridge-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; text-transform: uppercase;
+  letter-spacing: 0.06em; line-height: 1; color: var(--fe-dark);
+}
+.gear-bridge-copy { font-size: 17px; color: var(--fe-mid); line-height: 1.7; margin-bottom: 20px; }
+.gear-bridge-copy strong { color: var(--fe-dark); }
+.gear-note {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--fe-pebble); border-top: 1px solid var(--fe-sand);
+  padding-top: 20px; margin-top: 20px; margin-bottom: 32px;
+}
+.gear-note strong { color: var(--fe-mid); }
+.gear-visual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gear-visual-item {
+  aspect-ratio: 1; overflow: hidden; background: var(--fe-sand);
+}
+.gear-visual-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+
+/* ─── CONVERSION ─── */
+.conversion-strip { background: var(--near-black); border-top: 2px solid rgba(232,64,28,0.25); }
+.conversion-inner {
+  max-width: 1200px; margin: 0 auto; padding: 72px 48px;
+  display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+}
+.conversion-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(30px, 4vw, 50px); font-weight: 900;
+  text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.05;
+  color: var(--white); margin-bottom: 10px;
+}
+.conversion-sub { font-size: 15px; color: rgba(255,255,255,0.42); }
+.conversion-actions { display: flex; flex-direction: column; gap: 10px; text-align: center; flex-shrink: 0; }
+.conversion-meta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(255,255,255,0.26);
+}
+
+/* ─── FOOTER ─── */
+footer { background: var(--black); border-top: 1px solid #1c1c1c; }
+.footer-inner {
+  max-width: 1200px; margin: 0 auto; padding: 48px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;
+}
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--white); margin-bottom: 8px;
+}
+.footer-logo span { color: var(--red); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.3); }
+.footer-col-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(255,255,255,0.26); margin-bottom: 14px;
+}
+.footer-nav ul { list-style: none; }
+.footer-nav li { margin-bottom: 8px; }
+.footer-nav a { font-size: 14px; color: rgba(255,255,255,0.42); text-decoration: none; transition: color 0.15s; }
+.footer-nav a:hover { color: var(--white); }
+.footer-email { font-size: 14px; color: var(--red); text-decoration: none; display: block; margin-bottom: 16px; }
+.footer-social { display: flex; gap: 16px; }
+.footer-social a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.26); text-decoration: none; transition: color 0.15s;
+}
+.footer-social a:hover { color: var(--white); }
+.footer-bar { background: var(--red); height: 4px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s, transform 0.65s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(17,17,17,0.99);
+    padding: 20px 24px 28px;
+    gap: 0;
+    border-bottom: 2px solid var(--red);
+    z-index: 199;
+  }
+  .nav-links.open li { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-links.open a { display: block; padding: 14px 0; color: rgba(255,255,255,0.7); font-size: 13px; }
+  .nav-links.open .nav-book {
+    display: block; margin-top: 12px; text-align: center;
+    padding: 14px 28px; background: var(--red);
+  }
+  .nav-hamburger { display: flex; }
+  .section-inner { padding: 0 24px; }
+  .story-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .story-hero-inner .reveal:last-child { order: -1; }
+  .story-photo-placeholder { aspect-ratio: 16/9; }
+  .story-grid { grid-template-columns: 1fr; gap: 36px; }
+  .story-body, .exp-philosophy, .exp-modules, .exp-formats,
+  .exp-investment, .exp-testimonials, .philosophy-panel,
+  .story-hero, .exp-hero { padding: 72px 0; }
+  .story-hero-inner, .exp-hero-inner { padding: 0 24px; }
+  .exp-hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  .exp-photo-placeholder { aspect-ratio: 16/9; order: -1; }
+  .phil-grid { grid-template-columns: 1fr; gap: 36px; }
+  .modules-header { grid-template-columns: 1fr; gap: 20px; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .formats-grid { grid-template-columns: 1fr; }
+  .invest-grid { grid-template-columns: 1fr; gap: 24px; }
+  .test-grid { grid-template-columns: 1fr; }
+  .tenets { grid-template-columns: 1fr; }
+  .corporate-inner { grid-template-columns: 1fr; gap: 40px; }
+  .corporate-cards { grid-template-columns: 1fr; }
+  .mentorship-inner { grid-template-columns: 1fr; gap: 40px; }
+  .gear-bridge-grid { grid-template-columns: 1fr; gap: 40px; }
+  .gear-bridge-grid > div:last-child { order: -1; }
+  .gear-visual-grid { grid-template-columns: repeat(4, 1fr); }
+  .gear-visual-item { aspect-ratio: 1; }
+  .conversion-inner { grid-template-columns: 1fr; text-align: center; padding: 52px 24px; }
+  .conversion-actions { align-items: center; }
+  .hero-content { padding: 0 24px; padding-top: var(--nav-h); }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; padding: 36px 24px; }
+  .credentials-strip .section-inner { padding: 0 24px; }
+  .cred-row { gap: 20px; }
+  /* See Investment button — stack below Book the Experience on small screens */
+  .exp-hero-inner .reveal > .btn-secondary {
+    display: block; margin-left: 0 !important; margin-top: 12px; text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:32px; display:block;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#movement" data-section="movement">The Movement</a></li>
+    <li><a href="#experience" data-section="experience">The Experience</a></li>
+    <li><a href="gear.html">The Gear</a></li>
+    <li><a href="contact.html" class="nav-book">Book Matt</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-video-wrap">
+    <video id="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="Pictures/hero-background.mp4" type="video/mp4">
+    </video>
+  </div>
+  <button class="hero-play-btn" id="hero-play-btn" aria-label="Play background video" style="display:none;">
+    <div class="hero-play-icon"></div>
+    <span class="hero-play-label">Watch the story</span>
+  </button>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Speaker · Mindset Development · School Programs</div>
+    <h1 class="hero-headline">Excellence is an <em>inner</em> construction project</h1>
+    <p class="hero-subhead">Matt Le brings the Allergic II Average experience to your campus, building the internal architecture students need to refuse average.</p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">Bring the Experience</a>
+      <a href="gear.html" class="btn-secondary">Shop the Gear</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     THE MOVEMENT — full panels from movement.html
+     ════════════════════════════════════════ -->
+<div id="movement">
+
+  <!-- Panel 1: Story Hero (warm/light) -->
+  <section class="story-hero">
+    <div class="story-hero-inner">
+      <div class="story-hero-left">
+        <span class="story-eyebrow reveal">Born in Amarillo, TX · A Decade in the Making</span>
+        <h2 class="story-headline reveal">The Movement</h2>
+        <p class="story-intro reveal">
+          Allergic II Average isn't a brand Matt built. It's a conviction he couldn't shake. It's a <strong>decade-long commitment to building something that outlasts the moment.</strong>
+        </p>
+      </div>
+      <div class="reveal">
+        <img src="Pictures/Matt_le_in_gear_next_to_truck_with_tats.jpg" alt="Matt Le" style="width:100%; aspect-ratio:4/5; object-fit:cover; display:block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 2: Story Body (dark) -->
+  <section class="story-body">
+    <div class="section-inner">
+      <div class="story-grid">
+
+        <div class="reveal">
+          <div class="story-sidebar-label">The Numbers</div>
+          <div class="story-stat">
+            <div class="stat-num">10<span>+</span></div>
+            <div class="stat-label">Years building the AIIA movement</div>
+          </div>
+          <div class="story-stat">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Signature programs: A2A Curriculum &amp; A16 Basics</div>
+          </div>
+          <div class="story-stat">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Core values: Create, Love, Grind, Honor</div>
+          </div>
+        </div>
+
+        <div class="story-content">
+          <p class="reveal">Matt Le was born and raised in Amarillo, Texas. He watched people around him, family, friends, people with real potential, settle. Not from lack of talent, but from a <strong>mentality that told them average was safe</strong>. That the pull toward mediocrity was just the natural state of things.</p>
+          <p class="reveal">He disagreed. And somewhere along the way, he stopped just disagreeing privately and started building something about it.</p>
+          <div class="pull-quote reveal">
+            <p>"We are created to create — it's within us."</p>
+          </div>
+          <p class="reveal">The Allergic II Average brand launched formally in 2019 with the CREATE campaign, a curriculum designed to take the conviction out of the abstract and put it into students' hands as something <strong>practical, actionable, and theirs</strong>. The idea: mentality leads to reality. You can't construct an excellent life on an average mental foundation.</p>
+          <h3 class="reveal">From Amarillo to Campus Stages</h3>
+          <p class="reveal">What started as a personal code became a community, then a curriculum, then a movement that Matt now takes to high schools, colleges, and organizations across the country. His flagship is the <strong>A2A Curriculum</strong>, a framework built around four core values he calls the Core Four: Create, Love, Grind, and Honor. Every engagement is tailored to the specific needs and desired outcomes of the school or organization. Not a generic assembly. A program shaped around what your students actually need.</p>
+          <p class="reveal reveal-delay-1">His second program, the <strong>A16 Basics</strong>, runs deeper: a weekly recurring format where Matt returns to a school once a week to cover a new topic over 16 sessions, building sustained change rather than a one-time impression. That model led to one of his most distinctive engagements: at Bowie Middle School in Amarillo, he ran two A16 Basics classes while simultaneously running a lunchtime mentoring group for a selected group of young men, a hybrid of curriculum and relationship that produced the kind of results a single assembly never could.</p>
+          <p class="reveal reveal-delay-2">The reach extends beyond West Texas. Matt has spoken at the university level, including a virtual engagement with an MBA class at Rutgers University in New Jersey, proof that the AIIA message translates across age groups and geographies. His preference is always to be in a room, in person, more than once, because sustainable change isn't built in a single hour.</p>
+          <p class="reveal reveal-delay-3">The work has been recognized beyond the stage. Matt was appointed a <strong>Goodwill Ambassador for I Change Nations</strong>, one of the largest honoring organizations in the world, centered on the principle of treating others as you want to be treated. He was also named to the <strong>Top 20 Under 40 by the Amarillo Chamber of Commerce</strong>. Alongside the speaking work, he has built and launched five businesses across multiple industries, bringing the same conviction that drives AIIA into every venture he takes on.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 3: Philosophy / Tenets (warm/light) -->
+  <section class="philosophy-panel">
+    <div class="section-inner">
+      <span class="phil-eyebrow reveal">The Framework</span>
+      <h2 class="phil-headline reveal">What AIIA Stands For</h2>
+      <div class="tenets">
+        <div class="tenet reveal">
+          <div class="tenet-num">01</div>
+          <div class="tenet-title">Mentality Leads to Reality</div>
+          <div class="tenet-desc">The external life you build is a product of the internal architecture you construct. Average results begin with average thinking, and both are addressable.</div>
+        </div>
+        <div class="tenet reveal reveal-delay-1">
+          <div class="tenet-num">02</div>
+          <div class="tenet-title">We Are Created to Create</div>
+          <div class="tenet-desc">Human beings find their deepest sense of purpose in productive output. Stagnation isn't rest. It's deprivation. The drive to build something is not optional; it's core to who we are.</div>
+        </div>
+        <div class="tenet reveal reveal-delay-2">
+          <div class="tenet-num">03</div>
+          <div class="tenet-title">Ownership Over Excuses</div>
+          <div class="tenet-desc">The moment you take full ownership of your time, your choices, and your results. The moment you stop waiting on circumstances, everything becomes possible.</div>
+        </div>
+        <div class="tenet reveal">
+          <div class="tenet-num">04</div>
+          <div class="tenet-title">Invest Your Time</div>
+          <div class="tenet-desc">Time behaves exactly like money: you can spend it, waste it, or invest it for a return. The most important habit most people ignore is how they treat the 24 hours in front of them.</div>
+        </div>
+        <div class="tenet reveal reveal-delay-1">
+          <div class="tenet-num">05</div>
+          <div class="tenet-title">Excellence Is a Daily Practice</div>
+          <div class="tenet-desc">It's not a destination or a performance. It's the accumulation of consistent choices, the daily habits that compound into a life that looks nothing like average.</div>
+        </div>
+        <div class="tenet reveal reveal-delay-2">
+          <div class="tenet-num">06</div>
+          <div class="tenet-title">The Uniform Is a Commitment</div>
+          <div class="tenet-desc">The AIIA gear isn't merchandise. It's a daily declaration, reminding yourself and telling everyone around you what standard you've chosen to hold yourself to.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 4: Credentials strip (dark) -->
+  <section class="credentials-strip">
+    <div class="section-inner">
+      <div class="cred-row reveal">
+        <span class="cred-label">Background</span>
+        <div class="cred-items">
+          <div class="cred-item">Born &amp; Raised in Amarillo, TX</div>
+          <div class="cred-item">Goodwill Ambassador · I Change Nations</div>
+          <div class="cred-item">Top 20 Under 40 · Amarillo Chamber of Commerce</div>
+          <div class="cred-item">Entrepreneur · 5 Businesses</div>
+          <div class="cred-item">A2A Curriculum: Core Four</div>
+          <div class="cred-item">A16 Basics Program</div>
+          <div class="cred-item">10+ Years Building AIIA</div>
+          <div class="cred-item">20+ Campus Engagements</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#movement -->
+
+
+<!-- ════════════════════════════════════════
+     THE EXPERIENCE — full panels from experience.html
+     ════════════════════════════════════════ -->
+<div id="experience">
+
+  <!-- Panel 1: Experience Hero -->
+  <section class="exp-hero">
+    <div class="exp-hero-inner">
+      <div>
+        <span class="exp-eyebrow reveal">A2A Curriculum · A16 Basics · Custom Engagement</span>
+        <h2 class="exp-headline reveal">The Allergic II Average Experience</h2>
+        <p class="exp-subhead reveal">A character and mindset program built for your campus, your organization, or your team. We don't give a talk. We install something. The internal architecture that makes people refuse to settle for average.</p>
+        <div class="reveal">
+          <a href="contact.html" class="btn-primary">Book the Experience</a>
+          <a href="#invest" class="btn-secondary" style="margin-left: 12px;">See Investment</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <img src="Pictures/open_floor.jpeg" alt="Matt Le speaking" style="width:100%; aspect-ratio:3/4; object-fit:cover; object-position:top; display:block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 2: Philosophy (dark) -->
+  <section class="exp-philosophy">
+    <div class="section-inner">
+      <div class="phil-grid">
+        <div class="reveal">
+          <span class="eyebrow">The Core Message</span>
+          <h2 class="phil-section-title">What Students<br>Walk Away With</h2>
+        </div>
+        <div>
+          <div class="phil-pull-dark reveal">"Real transformation begins internally. Excellence is not an external pursuit, but an inner construction project — one that expands awareness and empowers individuals to transform resistance into resilience and opportunity."</div>
+          <div class="phil-body-dark">
+            <p class="reveal">Every AIIA engagement starts with a single conviction: <strong>we are created to create</strong>. Students who internalize that belief, who genuinely own it. They stop waiting for their life to change and start building it.</p>
+            <p class="reveal reveal-delay-1">Matt draws from a decade of personal development work and the AIIA movement to give students a framework that's practical, not motivational. This isn't a pep talk. It's infrastructure. <strong>The internal construction project that determines what you build on the outside.</strong></p>
+            <p class="reveal reveal-delay-2">Every session is designed around one question: what does it actually take to stop being allergic to the work excellence requires? The answer isn't talent. It's mentality, and mentality is trainable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 3: Modules (dark) -->
+  <section class="exp-modules">
+    <div class="section-inner">
+      <div class="modules-header">
+        <div>
+          <span class="eyebrow reveal">Built Around Your Campus</span>
+          <h2 class="modules-section-title reveal">Focus Areas</h2>
+        </div>
+        <div class="modules-note reveal">
+          Every engagement starts with <strong>Mindset &amp; Character</strong>: the core. We dial the remaining modules to fit your students' specific situation. Nothing is a separate add-on; it all serves the same internal development arc.
+        </div>
+      </div>
+      <div class="modules-grid">
+        <div class="module-tile core reveal">
+          <div class="module-badge badge-core">Always Present</div>
+          <div class="module-title">Mindset &amp; Character</div>
+          <div class="module-desc">The foundation. Ownership, identity, internal vs. external motivation, and the daily discipline of refusing average. Every other module is built on this.</div>
+        </div>
+        <div class="module-tile reveal reveal-delay-1">
+          <div class="module-badge badge-mod">Dial Up</div>
+          <div class="module-title">Health &amp; Fitness</div>
+          <div class="module-desc">Physical discipline as a proxy for life discipline. How you treat your body reveals how you treat your goals. Strong tie-in for athletic audiences.</div>
+        </div>
+        <div class="module-tile reveal reveal-delay-2">
+          <div class="module-badge badge-mod">Dial Up</div>
+          <div class="module-title">Leadership</div>
+          <div class="module-desc">Moving from personal excellence to influence. What it means to lead when no one's watching and how to build a standard others want to reach for.</div>
+        </div>
+        <div class="module-tile reveal reveal-delay-3">
+          <div class="module-badge badge-mod">Dial Up</div>
+          <div class="module-title">Mentoring</div>
+          <div class="module-desc">The value of seeking and being a mentor. Building networks of accountability and the compound effect of investing in other people's growth.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 4: Formats (dark) -->
+  <section class="exp-formats">
+    <div class="section-inner">
+      <span class="eyebrow reveal">How It Works</span>
+      <h2 class="formats-section-title reveal">Engagement Formats</h2>
+      <div class="formats-grid">
+        <div class="format-card reveal">
+          <div class="format-title">A2A Curriculum</div>
+          <div class="format-desc">Matt's flagship program, built around the Core Four values: Create, Love, Grind, Honor. Every engagement is tailored to the specific goals and needs of your school or organization. Not a scripted talk. A framework shaped around what your students actually need to hear.</div>
+          <ul class="format-includes">
+            <li>Built around the Core Four: Create, Love, Grind, Honor</li>
+            <li>Tailored to your school's desired outcomes and student population</li>
+            <li>30–90 minutes depending on availability</li>
+            <li>Longer sessions include structured breakout activities and group exercises</li>
+            <li><strong>AIIA branded apparel</strong> for every student</li>
+            <li>Pre- and post-event coordination</li>
+          </ul>
+          <a href="contact.html" class="btn-primary" style="font-size:12px; padding:12px 24px;">Book This Format</a>
+        </div>
+        <div class="format-card recommended reveal reveal-delay-1">
+          <div class="recommended-tag">Recommended</div>
+          <div class="format-title">A16 Basics</div>
+          <div class="format-desc">Matt's preferred model. He returns to your school once a week and covers a new topic each session across 16 weeks, building the kind of sustained change a one-time assembly can't produce. Real relationships. Real results over time.</div>
+          <ul class="format-includes">
+            <li>16 structured weekly sessions, one new topic each visit</li>
+            <li>Each session builds on the last</li>
+            <li>Develops genuine relationships between Matt and students over time</li>
+            <li>Can include a targeted mentoring component for students who need more direct engagement. This approach has reached students who were struggling and acting out, and changed outcomes for them</li>
+            <li><strong>Full AIIA apparel bundle</strong> included</li>
+            <li>Pre- and post-event coordination</li>
+          </ul>
+          <a href="contact.html" class="btn-primary" style="font-size:12px; padding:12px 24px;">Book This Format</a>
+        </div>
+        <div class="format-card reveal reveal-delay-2">
+          <div class="format-title">Custom Engagement</div>
+          <div class="format-desc">When your school or organization has a specific challenge, event, or population you want to reach, Matt builds around it. Workshops, conferences, staff development, hybrid formats. If it serves the mission, it's on the table.</div>
+          <ul class="format-includes">
+            <li>Workshops, conferences, and multi-format events</li>
+            <li>Breakout-style facilitation: structured group activity followed by guided debrief</li>
+            <li>Staff development available as a standalone or paired with a student session</li>
+            <li>Virtual available when in-person isn't possible</li>
+            <li>AIIA apparel included</li>
+            <li>Pre- and post-event coordination</li>
+          </ul>
+          <a href="contact.html" class="btn-primary" style="font-size:12px; padding:12px 24px;">Book This Format</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 5: Beyond the Classroom — Corporate & Nonprofit -->
+  <section class="exp-corporate">
+    <div class="section-inner">
+      <div class="corporate-inner">
+        <div>
+          <span class="corporate-eyebrow reveal">Beyond the Classroom</span>
+          <h2 class="corporate-title reveal">The Message Doesn't Stop<br>at the Bell</h2>
+          <p class="corporate-body reveal">The conviction behind Allergic II Average isn't just for students. Matt has delivered the same framework, adapted for adult audiences, to corporate teams, nonprofits, and leadership events. The work looks different in a boardroom than a gymnasium, but the core question is the same: <strong>what does it cost your organization when average becomes acceptable?</strong></p>
+          <p class="corporate-body reveal reveal-delay-1">Whether it's a management training day, a leadership conference, or a team that's lost its edge. The A2A framework is built to be tailored. Reach out and we'll scope the right engagement for your team.</p>
+          <a href="contact.html" class="btn-primary reveal reveal-delay-2">Bring It to Your Team</a>
+        </div>
+        <div>
+          <img src="Pictures/talk_to_adults_cropped.png" alt="Matt Le speaking to an adult audience" style="width:100%; aspect-ratio:4/3; object-fit:cover; object-position:top; display:block; margin-bottom:2px;">
+          <div class="corporate-cards reveal reveal-delay-1">
+          <div class="corporate-card featured">
+            <div class="corporate-card-title">Corporate Teams</div>
+            <div class="corporate-card-desc">Management training, leadership development, and culture-building for organizations that want to raise their standard, not just motivate their people for an afternoon.</div>
+          </div>
+          <div class="corporate-card">
+            <div class="corporate-card-title">Leadership Events</div>
+            <div class="corporate-card-desc">Conferences, summits, and leadership programs. Matt has presented to MBA students and executive audiences. The message scales to whoever is in the room.</div>
+          </div>
+          <div class="corporate-card">
+            <div class="corporate-card-title">Nonprofit & Community</div>
+            <div class="corporate-card-desc">Mission-driven organizations working to build better outcomes for the communities they serve. The A2A framework is a natural fit for teams doing work that matters.</div>
+          </div>
+          <div class="corporate-card">
+            <div class="corporate-card-title">Custom Format</div>
+            <div class="corporate-card-desc">Half-day, full-day, breakout sessions, or a single talk. Built around your event format and your team's specific development goals.</div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 6: Mentorship -->
+  <section class="exp-mentorship">
+    <div class="section-inner">
+      <div class="mentorship-inner">
+        <div>
+          <span class="mentorship-eyebrow reveal">Mentorship</span>
+          <h2 class="mentorship-title reveal">Sustained Investment<br>in the Individual</h2>
+          <p class="mentorship-body reveal">Speaking changes rooms. Mentorship changes people. For schools that want to go deeper, particularly with young men who are struggling, disengaged, or at risk. Matt incorporates a structured mentoring component into extended engagement packages.</p>
+          <div class="mentorship-pull reveal reveal-delay-1">"The students who needed it most were the ones nobody else was pulling aside."</div>
+          <p class="mentorship-body reveal reveal-delay-1">This isn't a standalone service. It's built into into the fabric of a longer-term relationship with a school or organization. When the A16 Basics program is running, Matt has the relationship equity to reach students in a way a single assembly never could.</p>
+          <a href="contact.html" class="btn-primary reveal reveal-delay-2">Ask About Mentorship</a>
+        </div>
+        <div>
+          <img src="Pictures/mentorship.jpg" alt="Matt Le mentorship" style="width:100%; aspect-ratio:4/3; object-fit:cover; object-position:top; display:block; margin-bottom:24px;">
+          <ul class="mentorship-items reveal reveal-delay-1">
+            <li><strong>Incorporated into extended programs:</strong> mentorship runs alongside the A16 Basics or multi-session engagements, not as a separate booking</li>
+            <li><strong>Targeted toward students who need it most:</strong> young men who are acting out, disengaged, or being overlooked by other interventions</li>
+            <li><strong>Relationship-based, not curriculum-based:</strong> built on genuine connection over time, not a one-time conversation</li>
+            <li><strong>Small group format:</strong> intimate enough to be real, structured enough to produce results</li>
+            <li><strong>Available for corporate contexts:</strong> individual and small-group professional mentoring available for executives and leaders by inquiry</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 7: Investment (dark) -->
+  <section class="exp-investment" id="invest">
+    <div class="section-inner">
+      <span class="eyebrow reveal">Transparent Pricing</span>
+      <h2 class="invest-section-title reveal">The Investment</h2>
+      <div class="invest-grid">
+        <div class="invest-pricing reveal">
+          <div class="invest-amount" style="font-size:36px; line-height:1.2;">Pricing by Consultation</div>
+          <div class="invest-label">Tailored to your program, format, and engagement length</div>
+          <div style="font-size:14px; color:rgba(255,255,255,0.5); line-height:1.6; margin-bottom:24px;">Every engagement is different. A single session looks different from a 16-week A16 Basics program. Reach out and we'll build the right scope and pricing together.</div>
+          <div class="invest-divider"></div>
+          <div class="invest-included-label">Included Standard</div>
+          <ul class="invest-list">
+            <li>A practical framework for mindset, character, and personal excellence</li>
+            <li>Tailored to your students, not a generic motivational talk</li>
+            <li><strong>Premium AIIA apparel</strong> for all attendees</li>
+            <li>Pre- and post-event coordination</li>
+            <li>Booking coordination &amp; logistics support</li>
+          </ul>
+        </div>
+        <div class="invest-funding reveal reveal-delay-1">
+          <div class="funding-headline">Funding &amp; Budget Support</div>
+          <p class="funding-body">Many school districts fund Matt's program through <strong>Title I, Perkins V, Student Activities funds, or SEL budget lines</strong>. Eligibility varies by district and program focus. If you're unsure, note it in the form and we'll connect you with Matt or provide clarification by request.</p>
+          <p class="funding-body">We've put together a funding alignment guide that walks through how each source works, how the program can be scoped to fit, and what to bring to your finance office.</p>
+          <div class="funding-tags">
+            <div class="funding-tag">Title I</div>
+            <div class="funding-tag">Perkins V</div>
+            <div class="funding-tag">Student Activities</div>
+            <div class="funding-tag">SEL Budget Lines</div>
+          </div>
+          <a href="attachments/aiia_funding_alignment.html" class="funding-download">Download Funding Alignment Guide →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 6: Testimonials (dark) -->
+  <section class="exp-testimonials">
+    <div class="section-inner">
+      <span class="eyebrow reveal">From the People Who Booked</span>
+      <h2 class="test-section-title reveal">Administrator Voices</h2>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <p class="test-quote">"Matt Le is truly a phenomenal speaker! Everything from the high impact energy he brings to his ability to create connections with his audience, and the pure authenticity in his delivery makes him one of the most well-rounded speakers of our generation."</p>
+          <div class="test-attr"><strong>April Ramirez, Director</strong> · WTAMU TRIO Talent Search Program</div>
+        </div>
+        <div class="test-card reveal reveal-delay-1">
+          <p class="test-quote">"I've had the privilege of hearing Matt speak and conduct presentations for over 5 years. Every single time he captivates his audience, rather if it is a small group of teenagers or an auditorium full of adults. His character, passion, and charisma leaves people impacted by his words for days and weeks to come."</p>
+          <div class="test-attr"><strong>Mackenzie Ellis</strong> · Canyon ISD, Student &amp; Family Advocate</div>
+        </div>
+        <div class="test-card reveal reveal-delay-2">
+          <p class="test-quote">"Our school has witnessed transformations in students' attitudes and aspirations for a growth mindset. We are forever grateful for the positive impact that Matt has made in our community, our school, and especially our students."</p>
+          <div class="test-attr"><strong>Elena Ortiz, Counselor</strong> · Bowie MS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#experience -->
+
+
+<!-- ─── GEAR BRIDGE ─── -->
+<section class="gear-bridge">
+  <div class="section-inner">
+    <div class="gear-bridge-grid">
+      <div>
+        <span class="eyebrow gear-bridge-eyebrow reveal">More Than Merchandise</span>
+        <h2 class="gear-bridge-title reveal" style="margin-bottom: 28px;">The Gear Goes<br>With Them</h2>
+        <p class="gear-bridge-copy reveal">We don't leave students with a message and a handshake. Every standard engagement includes <strong>premium AIIA apparel</strong>, the uniform of the movement. of the movement. When students wear it the next day, the commitment they made in that room goes with them.</p>
+        <p class="gear-bridge-copy reveal reveal-delay-1">Merch isn't an add-on. It's a mechanic, transforming a one-day event into a daily visual declaration of their internal work.</p>
+        <div class="gear-note reveal reveal-delay-2">
+          <strong>For event clients:</strong> apparel is included standard in every engagement.<br>
+          Individuals can shop and join the movement independently below.
+        </div>
+        <a href="gear.html" class="btn-primary-dark reveal reveal-delay-3">Shop the Gear</a>
+      </div>
+      <div class="gear-visual-grid reveal">
+        <div class="gear-visual-item"><img src="Pictures/older_family.jpeg" alt="AIIA community" style="object-position:top;"></div>
+        <div class="gear-visual-item"><img src="Pictures/coach_gear.jpeg" alt="AIIA gear" style="object-position:top;"></div>
+        <div class="gear-visual-item"><img src="Pictures/kids_school_shorter.png" alt="Students in AIIA gear" style="object-position: top;"></div>
+        <div class="gear-visual-item"><img src="Pictures/a2a_event_with_kids.jpg" alt="AIIA event with students"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONVERSION ─── -->
+<section class="conversion-strip">
+  <div class="conversion-inner">
+    <div>
+      <h2 class="conversion-headline reveal">Ready to bring this<br>to your students?</h2>
+      <p class="conversion-sub reveal">Title I, Perkins V, and Student Activities eligible depending on program scope. We'll help you make the case.</p>
+    </div>
+    <div class="conversion-actions reveal">
+      <a href="contact.html" class="btn-primary">Start the Conversation</a>
+      <div class="conversion-meta">Response within 24 hours · <a href="mailto:booking@allergic2avg.com">booking@allergic2avg.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="index.html"><img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:28px; display:block; margin-bottom:10px;"></a>
+      <div class="footer-tagline">Excellence is an inner construction project.</div>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-col-label">Navigate</div>
+      <ul>
+        <li><a href="#movement">The Movement</a></li>
+        <li><a href="#experience">The Experience</a></li>
+        <li><a href="gear.html">The Gear</a></li>
+        <li><a href="contact.html">Start the Conversation</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-label">Booking</div>
+      <a href="mailto:booking@allergic2avg.com" class="footer-email">booking@allergic2avg.com</a>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/allergic2avg/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@allergic2avg" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/allergic2avg/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar"></div>
+</footer>
+
+<script>
+// ── Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.querySelector('.nav-links');
+hamburger.addEventListener('click', (e) => {
+  e.stopPropagation();
+  navLinks.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+document.addEventListener('click', (e) => {
+  if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+    navLinks.classList.remove('open');
+  }
+});
+const heroVideo = document.getElementById('hero-video');
+const heroPlayBtn = document.getElementById('hero-play-btn');
+if (heroVideo) {
+  heroVideo.play().catch(() => {
+    heroPlayBtn.classList.add('visible');
+  });
+  heroPlayBtn.addEventListener('click', () => {
+    heroVideo.play();
+    heroPlayBtn.classList.remove('visible');
+  });
+}
+
+// ── Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+reveals.forEach(el => revealObs.observe(el));
+
+// ── Active nav on scroll
+const sections = document.querySelectorAll('#movement, #experience');
+const navAnchors = document.querySelectorAll('.nav-links a[data-section]');
+const sectionObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAnchors.forEach(a => a.classList.remove('active'));
+      const match = document.querySelector(`.nav-links a[data-section="${e.target.id}"]`);
+      if (match) match.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -65% 0px' });
+sections.forEach(s => sectionObs.observe(s));
+
+// ── Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    const target = document.querySelector(id);
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+
+</body>
+</html>

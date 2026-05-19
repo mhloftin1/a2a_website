@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- email-obfuscation: off -->
+<link rel="icon" type="image/png" sizes="32x32" href="Pictures/favicon_32_png.png">
+<link rel="icon" type="image/png" sizes="64x64" href="Pictures/favicon_64_png.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Pictures/favicon_180_png.png">
+<link rel="icon" type="image/svg+xml" href="Pictures/favicon_svg.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start the Conversation — Allergic II Average</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #E8401C; --deep-red: #C5390E; --black: #111111;
+  --near-black: #1A1A1A; --panel: #1E1E1E; --white: #FFFFFF;
+  --fe-cream: #F0EDE6; --fe-warm: #FAF8F5; --fe-sand: #E2DBD0;
+  --fe-stone: #C8BFB2; --fe-pebble: #A09288; --fe-mid: #5A5248;
+  --fe-dark: #2E2824; --nav-h: 60px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--fe-warm); color: var(--fe-dark); font-family: 'Barlow', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h); background: rgba(17,17,17,0.98);
+  border-bottom: 2px solid var(--red);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; backdrop-filter: blur(10px);
+}
+.nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); text-decoration: none; }
+.nav-logo span { color: var(--red); }
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links li { display: flex; align-items: center; }
+.nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #999; text-decoration: none; transition: color 0.15s; }
+.nav-links a:hover { color: var(--white); }
+.nav-book { color: var(--white) !important; background: var(--red); padding: 9px 28px; display: inline-flex; align-items: center; line-height: 1; }
+.nav-gear {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--white) !important; background: #2A2A2A;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 9px 22px; text-decoration: none; transition: background 0.15s; flex-shrink: 0;
+  display: inline-flex; align-items: center; line-height: 1;
+}
+.nav-gear:hover { background: #333333; border-color: rgba(255,255,255,0.25); }
+.nav-gear::after { display: none !important; }
+
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+/* PAGE LAYOUT */
+.page-wrap {
+  padding-top: calc(var(--nav-h) + 72px);
+  padding-bottom: 100px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 48px;
+  padding-right: 48px;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* LEFT COLUMN */
+.contact-sidebar {}
+.contact-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: block;
+}
+.contact-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em;
+  line-height: 0.95; color: var(--fe-dark); margin-bottom: 24px;
+}
+.contact-intro {
+  font-size: 16px; color: var(--fe-mid); line-height: 1.7; margin-bottom: 40px;
+}
+.contact-intro strong { color: var(--fe-dark); }
+
+.sidebar-quote {
+  border-left: 3px solid var(--red);
+  padding-left: 20px;
+  margin-bottom: 40px;
+}
+.sidebar-quote p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700; font-style: italic;
+  line-height: 1.35; color: var(--fe-dark);
+  margin-bottom: 8px;
+}
+.sidebar-quote cite {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--fe-pebble);
+  font-style: normal;
+}
+
+.contact-direct-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--fe-pebble); margin-bottom: 10px;
+}
+.contact-direct-email {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--red); text-decoration: none;
+  display: block; margin-bottom: 4px;
+}
+.contact-direct-note { font-size: 13px; color: var(--fe-pebble); }
+
+.sidebar-funding {
+  margin-top: 36px;
+  padding: 24px;
+  background: var(--fe-cream);
+  border: 1px solid var(--fe-sand);
+}
+.sidebar-funding-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--fe-pebble); margin-bottom: 10px;
+}
+.sidebar-funding p { font-size: 13px; color: var(--fe-mid); line-height: 1.65; }
+.sidebar-funding strong { color: var(--fe-dark); }
+.sidebar-funding-download {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--red); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 12px; transition: gap 0.2s;
+}
+.sidebar-funding-download:hover { gap: 10px; }
+
+/* FORM */
+.contact-form-wrap {}
+
+.form-card {
+  background: var(--white);
+  padding: 48px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+.form-section { margin-bottom: 40px; }
+.form-section:last-child { margin-bottom: 0; }
+
+.form-section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--red);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--fe-sand);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.form-row.single { grid-template-columns: 1fr; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--fe-mid);
+}
+label .req { color: var(--red); margin-left: 2px; }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  color: var(--fe-dark);
+  background: var(--fe-warm);
+  border: 1.5px solid var(--fe-sand);
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--red);
+  background: var(--white);
+}
+input::placeholder, textarea::placeholder { color: var(--fe-stone); }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A09288' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+textarea { resize: vertical; min-height: 100px; }
+
+/* Checkboxes */
+.checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.checkbox-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.checkbox-item input[type="checkbox"] {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--fe-stone);
+  background: var(--fe-warm);
+  flex-shrink: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  padding: 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+.checkbox-item input[type="checkbox"]:checked {
+  background: var(--red);
+  border-color: var(--red);
+}
+.checkbox-item input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 6px;
+  width: 4px; height: 8px;
+  border: 2px solid white;
+  border-top: none; border-left: none;
+  transform: rotate(45deg);
+}
+.checkbox-label {
+  font-size: 14px;
+  color: var(--fe-mid);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Submit */
+.form-submit { margin-top: 36px; }
+.submit-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--red);
+  border: none;
+  padding: 18px 48px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+  width: 100%;
+}
+.submit-btn:hover { background: var(--deep-red); }
+.form-note {
+  font-size: 12px; color: var(--fe-pebble); margin-top: 12px; text-align: center;
+}
+
+/* SUCCESS STATE */
+.success-state {
+  display: none;
+  text-align: center;
+  padding: 60px 40px;
+}
+.success-state.visible { display: block; }
+.success-icon {
+  width: 56px; height: 56px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 24px; color: white;
+}
+.success-headline { font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fe-dark); margin-bottom: 12px; }
+.success-body { font-size: 15px; color: var(--fe-mid); line-height: 1.7; }
+
+footer { background: var(--black); border-top: none; margin-top: 0; }
+.footer-inner { max-width: 1200px; margin: 0 auto; padding: 48px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 8px; }
+.footer-logo span { color: var(--red); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.35); }
+.footer-nav-label, .footer-contact-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 14px; }
+.footer-nav ul { list-style: none; }
+.footer-nav li { margin-bottom: 8px; }
+.footer-nav a { font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none; }
+.footer-nav a:hover { color: var(--white); }
+.footer-contact-link { font-size: 14px; color: var(--red); text-decoration: none; display: block; }
+.footer-social { display: flex; gap: 16px; margin-top: 16px; }
+.footer-social a { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-bar { background: var(--red); height: 4px; }
+
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-hamburger { display: flex; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(17,17,17,0.99);
+    padding: 20px 24px 28px; gap: 0;
+    border-bottom: 2px solid var(--red); z-index: 199;
+  }
+  .nav-links.open li { border-bottom: 1px solid rgba(255,255,255,0.06); display: block; }
+  .nav-links.open a { display: block; padding: 14px 0; color: rgba(255,255,255,0.7); font-size: 13px; }
+  .nav-links.open .nav-book { display: block; margin-top: 12px; text-align: center; padding: 14px 28px; background: var(--red); }
+  .nav-links.open .nav-gear { display: block; text-align: center; padding: 14px 28px; background: #2A2A2A; border: 1px solid rgba(255,255,255,0.15); margin-top: 8px; }
+  .page-wrap { grid-template-columns: 1fr; gap: 40px; padding: calc(var(--nav-h) + 40px) 24px 60px; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 28px 20px; }
+  .checkbox-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:32px; display:block;"></a>
+  <ul class="nav-links" id="nav-links-contact">
+    <li><a href="index.html#movement">The Movement</a></li>
+    <li><a href="index.html#experience">The Experience</a></li>
+    <li><a href="movement-map.html">The Reach</a></li>
+    <li><a href="gear.html" class="nav-gear">The Gear</a></li>
+    <li><a href="contact.html" class="nav-book">Book Matt</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger-contact" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- SIDEBAR -->
+  <div class="contact-sidebar">
+    <span class="contact-eyebrow">Let's Talk About Your Campus</span>
+    <h1 class="contact-headline">Start the Conversation</h1>
+    <p class="contact-intro">
+      Tell us about your students and what you're trying to build. <strong>We'll respond within 24 hours</strong> with a program recommendation and everything you need for budget approval.
+    </p>
+
+    <div class="sidebar-quote">
+      <p>"Matt makes those connections and today's youth is benefitting from the work Matt has put in. Allergic II Average is more than just a mindset, it's a movement changing generations one person at a time."</p>
+      <cite>— Victor Henning, Head Coach · James Bowie MS</cite>
+    </div>
+
+    <div class="contact-direct-label">Prefer direct contact?</div>
+    <a href="mailto:booking@allergic2avg.com" class="contact-direct-email">booking@allergic2avg.com</a>
+    <div class="contact-direct-note">Matt's booking team. Real people, fast response.</div>
+
+    <div class="sidebar-funding">
+      <div class="sidebar-funding-label">Budget &amp; Funding</div>
+      <p>Many campuses fund this through <strong>Title I, Perkins V, or Student Activities funds</strong>. Eligibility may vary depending on program focus and district guidelines. Note your budget situation in the form and we'll connect you with Matt or provide clarification by request.</p>
+      <a href="attachments/aiia_funding_alignment.html" class="sidebar-funding-download">Download Funding Alignment Guide →</a>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="contact-form-wrap">
+    <div class="form-card">
+
+      <div id="form-body">
+
+        <!-- SECTION 1: CONTACT INFO -->
+        <div class="form-section">
+          <span class="form-section-label">01: Contact Information</span>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name <span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="req">*</span></label>
+              <input type="text" id="lastName" name="lastName" required autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="schoolOrg">School / Organization <span class="req">*</span></label>
+              <input type="text" id="schoolOrg" name="schoolOrg" required>
+            </div>
+            <div class="form-group">
+              <label for="roleTitle">Your Role / Title <span class="req">*</span></label>
+              <input type="text" id="roleTitle" name="roleTitle" required placeholder="e.g. Principal, Counselor, Dean">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="workEmail">Work Email <span class="req">*</span></label>
+              <input type="email" id="workEmail" name="workEmail" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number</label>
+              <input type="tel" id="phoneNumber" name="phoneNumber" autocomplete="tel">
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: EVENT DETAILS -->
+        <div class="form-section">
+          <span class="form-section-label">02: Event Details</span>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="engagementType">Engagement Format <span class="req">*</span></label>
+              <select id="engagementType" name="engagementType" required>
+                <option value="">Please select...</option>
+                <option value="a2a_curriculum">A2A Curriculum</option>
+                <option value="a16_basics">A16 Basics (16-week program)</option>
+                <option value="custom">Custom Engagement</option>
+                <option value="corporate">Corporate / Team Training</option>
+                <option value="mentorship">Mentorship (extended programs)</option>
+                <option value="undecided">Not sure yet, let's discuss</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="targetDate">Target Date or Timeframe</label>
+              <input type="text" id="targetDate" name="targetDate" placeholder="e.g. October 2025 or Spring 2026">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="audienceSize">Estimated Audience Size <span class="req">*</span></label>
+              <select id="audienceSize" name="audienceSize" required>
+                <option value="">Please select...</option>
+                <option value="under_100">Under 100</option>
+                <option value="100_to_300">100 – 300</option>
+                <option value="300_to_500">300 – 500</option>
+                <option value="500_plus">500+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="primaryAudience">Primary Audience <span class="req">*</span></label>
+              <select id="primaryAudience" name="primaryAudience" required>
+                <option value="">Please select...</option>
+                <option value="high_school">High School Students</option>
+                <option value="middle_school">Middle School Students</option>
+                <option value="college">College Students</option>
+                <option value="corporate_team">Corporate Team</option>
+                <option value="nonprofit">Nonprofit / Community Organization</option>
+                <option value="staff_admin">Staff / Administration</option>
+                <option value="mixed">Mixed Audience</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: GOALS -->
+        <div class="form-section">
+          <span class="form-section-label">03: Goals</span>
+
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label>Preferred Format (select all that apply)</label>
+            <div class="checkbox-grid" style="margin-top: 10px;">
+              <label class="checkbox-item">
+                <input type="checkbox" name="focusArea" value="A2A Curriculum">
+                <span class="checkbox-label">A2A Curriculum</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="focusArea" value="A16 Basics">
+                <span class="checkbox-label">A16 Basics</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="focusArea" value="Custom Engagement">
+                <span class="checkbox-label">Custom Engagement</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="focusArea" value="Mentorship">
+                <span class="checkbox-label">Mentorship</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="focusArea" value="Staff Training">
+                <span class="checkbox-label">Staff Training</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="focusArea" value="Corporate Event">
+                <span class="checkbox-label">Corporate Event</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="focusArea" value="Not Sure Yet">
+                <span class="checkbox-label">Not sure yet</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div class="form-group">
+              <label for="mainGoal">What's the main challenge you want to address?</label>
+              <textarea id="mainGoal" name="mainGoal" rows="4" placeholder="Tell us about your students and what you're hoping to accomplish. The more context you give, the better we can build the right program."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: FUNDING -->
+        <div class="form-section">
+          <span class="form-section-label">04: Budget &amp; Funding</span>
+          <div class="form-row single">
+            <div class="form-group">
+              <label for="fundingStatus">Current Budget / Funding Status</label>
+              <select id="fundingStatus" name="fundingStatus">
+                <option value="">Please select...</option>
+                <option value="approved">Budget is approved and ready</option>
+                <option value="exploring">Exploring options (Title I, Perkins, etc.)</option>
+                <option value="seeking">Seeking funding, need documentation for approval</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="form-submit">
+          <button type="button" class="submit-btn" onclick="handleSubmit()">Request Consultation</button>
+          <p class="form-note">We respond within 24 hours. No sales pressure, just a real conversation about your campus.</p>
+        </div>
+
+      </div><!-- /#form-body -->
+
+      <!-- SUCCESS STATE -->
+      <div class="success-state" id="success-state">
+        <div class="success-icon">✓</div>
+        <h2 class="success-headline">Request Received</h2>
+        <p class="success-body">We'll be in touch within 24 hours to learn more about your campus and build the right program. Check your inbox. You'll hear from Matt's booking team directly.</p>
+      </div>
+
+    </div><!-- /.form-card -->
+  </div><!-- /.contact-form-wrap -->
+
+</div><!-- /.page-wrap -->
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="index.html"><img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:28px; display:block; margin-bottom:10px;"></a>
+      <div class="footer-tagline">Excellence is an inner construction project.</div>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-nav-label">Navigate</div>
+      <ul>
+        <li><a href="index.html#experience">The Experience</a></li>
+        <li><a href="index.html#movement">The Movement</a></li>
+        <li><a href="gear.html">The Gear</a></li>
+        <li><a href="movement-map.html">The Reach</a></li>
+        <li><a href="contact.html">Start the Conversation</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <div class="footer-contact-label">Booking</div>
+      <a href="mailto:booking@allergic2avg.com" class="footer-contact-link">booking@allergic2avg.com</a>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/allergic2avg/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@allergic2avg" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/allergic2avg/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar"></div>
+</footer>
+
+<script>
+// Hamburger menu
+const hamburgerContact = document.getElementById('hamburger-contact');
+const navLinksContact = document.getElementById('nav-links-contact');
+hamburgerContact.addEventListener('click', (e) => { e.stopPropagation(); navLinksContact.classList.toggle('open'); });
+navLinksContact.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinksContact.classList.remove('open')));
+document.addEventListener('click', (e) => {
+  if (!navLinksContact.contains(e.target) && !hamburgerContact.contains(e.target)) navLinksContact.classList.remove('open');
+});
+
+function handleSubmit() {
+  const required = document.querySelectorAll('[required]');
+  let valid = true;
+  required.forEach(field => {
+    if (!field.value.trim()) {
+      field.style.borderColor = 'var(--red)';
+      field.style.background = '#fff8f7';
+      valid = false;
+      field.addEventListener('input', () => {
+        field.style.borderColor = '';
+        field.style.background = '';
+      }, { once: true });
+    }
+  });
+  if (!valid) {
+    const firstInvalid = document.querySelector('[required]:invalid, [required][style*="border-color"]');
+    if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  document.getElementById('form-body').style.display = 'none';
+  document.getElementById('success-state').classList.add('visible');
+  window.scrollTo({ top: document.querySelector('.form-card').offsetTop - 80, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

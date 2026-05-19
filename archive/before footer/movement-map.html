@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- email-obfuscation: off -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reach — Allergic II Average</title>
+<link rel="icon" type="image/png" sizes="32x32" href="Pictures/favicon_32_png.png">
+<link rel="icon" type="image/png" sizes="64x64" href="Pictures/favicon_64_png.png">
+<link rel="apple-touch-icon" sizes="180x180" href="Pictures/favicon_180_png.png">
+<link rel="icon" type="image/svg+xml" href="Pictures/favicon_svg.svg">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #E8401C; --deep-red: #C5390E; --black: #111111;
+  --near-black: #1A1A1A; --panel: #1E1E1E; --white: #FFFFFF;
+  --fe-cream: #F0EDE6; --fe-warm: #FAF8F5; --fe-sand: #E2DBD0;
+  --fe-stone: #C8BFB2; --fe-pebble: #A09288; --fe-mid: #5A5248;
+  --fe-dark: #2E2824; --nav-h: 60px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'Barlow', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: var(--nav-h); background: rgba(17,17,17,0.98);
+  border-bottom: 2px solid var(--red);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; backdrop-filter: blur(10px);
+}
+.nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links li { display: flex; align-items: center; }
+.nav-links a { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #999; text-decoration: none; transition: color 0.15s; }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
+.nav-book { color: var(--white) !important; background: var(--red); padding: 9px 28px; display: inline-flex; align-items: center; line-height: 1; }
+.nav-book:hover { background: var(--deep-red); }
+.nav-gear {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--white) !important; background: #2A2A2A;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 9px 22px; text-decoration: none; transition: background 0.15s; flex-shrink: 0;
+  display: inline-flex; align-items: center; line-height: 1;
+}
+.nav-gear:hover { background: #333333; border-color: rgba(255,255,255,0.25); }
+.nav-gear::after { display: none !important; }
+
+.nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+/* ─── PAGE HERO ─── */
+.page-hero {
+  padding-top: calc(var(--nav-h) + 72px);
+  padding-bottom: 56px;
+  background: var(--black);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 48px;
+}
+.page-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--red);
+  display: block; margin-bottom: 14px;
+}
+.page-headline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(52px, 7vw, 96px); font-weight: 900;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  line-height: 0.92; color: var(--white);
+  margin-bottom: 24px;
+}
+.page-subhead {
+  font-size: 16px; color: rgba(255,255,255,0.5);
+  line-height: 1.75; max-width: 560px;
+}
+
+/* ─── STATS STRIP ─── */
+.stats-strip {
+  background: var(--near-black);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.stats-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 48px;
+  display: flex;
+}
+.stat-block {
+  padding: 28px 40px 24px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  flex: 1;
+}
+.stat-block:first-child { padding-left: 0; }
+.stat-block:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 52px; font-weight: 900;
+  color: rgba(255,255,255,0.78); line-height: 1;
+  letter-spacing: -0.02em; margin-bottom: 4px;
+}
+.stat-num span { color: var(--red); }
+.stat-lbl {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ─── MAP SECTIONS ─── */
+.map-section { padding: 56px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.map-section:last-of-type { border-bottom: none; }
+.map-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.map-section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.28em;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 16px;
+}
+.map-section-label::after {
+  content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.06);
+}
+.map-wrap {
+  position: relative;
+  background: var(--black);
+  border: none;
+  overflow: hidden;
+}
+.map-wrap svg { width: 100%; height: auto; display: block; }
+
+/* ─── TOOLTIP ─── */
+.tooltip {
+  position: absolute;
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 2px solid var(--red);
+  padding: 10px 14px;
+  pointer-events: none; display: none; z-index: 10;
+  white-space: nowrap;
+}
+.tt-city {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--white);
+}
+.tt-count {
+  font-size: 11px; color: rgba(255,255,255,0.4);
+  font-family: 'Barlow', sans-serif; margin-top: 2px;
+}
+
+/* ─── LEGEND ─── */
+.legend {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  margin-top: 16px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  align-items: center;
+}
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.map-note {
+  font-size: 12px; color: rgba(255,255,255,0.2);
+  margin-top: 16px; line-height: 1.7;
+  font-family: 'Barlow', sans-serif;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto; padding: 48px;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;
+}
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.25); margin-top: 8px; font-style: italic; }
+.footer-col-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-bottom: 16px; }
+.footer-nav ul { list-style: none; }
+.footer-nav li { margin-bottom: 8px; }
+.footer-nav a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+.footer-nav a:hover { color: var(--white); }
+.footer-email { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--red); text-decoration: none; display: block; margin-bottom: 16px; }
+.footer-social { display: flex; gap: 16px; }
+.footer-social a { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.15s; }
+.footer-social a:hover { color: var(--white); }
+.footer-bar { height: 4px; background: var(--red); }
+
+/* ─── MOBILE ─── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-hamburger { display: flex; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(17,17,17,0.99);
+    padding: 20px 24px 28px; gap: 0;
+    border-bottom: 2px solid var(--red); z-index: 199;
+  }
+  .nav-links.open li { border-bottom: 1px solid rgba(255,255,255,0.06); display: block; }
+  .nav-links.open a { display: block; padding: 14px 0; color: rgba(255,255,255,0.7); font-size: 13px; }
+  .nav-links.open .nav-book { display: block; margin-top: 12px; text-align: center; padding: 14px 28px; background: var(--red); }
+  .nav-links.open .nav-gear { display: block; text-align: center; padding: 14px 28px; background: #2A2A2A; border: 1px solid rgba(255,255,255,0.15); margin-top: 8px; }
+  .hero-inner, .map-inner { padding: 0 20px; }
+  .stats-inner { flex-direction: column; padding: 0 20px; }
+  .stat-block { padding: 20px 0; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); flex: none; }
+  .stat-block:last-child { border-bottom: none; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; padding: 36px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:32px; display:block;">
+  </a>
+  <ul class="nav-links" id="nav-links-map">
+    <li><a href="index.html#movement">The Movement</a></li>
+    <li><a href="index.html#experience">The Experience</a></li>
+    <li><a href="movement-map.html" class="active">The Reach</a></li>
+    <li><a href="gear.html" class="nav-gear">The Gear</a></li>
+    <li><a href="contact.html" class="nav-book">Book Matt</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger-map" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-inner">
+    <span class="page-eyebrow">The Movement in Motion</span>
+    <h1 class="page-headline">Where A2A<br>Has Been</h1>
+    <p class="page-subhead">From Amarillo to Tokyo. Every pin is a person who decided average wasn't good enough. This is what a decade of refusing to settle looks like.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-block">
+      <div class="stat-num">107</div>
+      <div class="stat-lbl">Cities</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">38</div>
+      <div class="stat-lbl">States &amp; Provinces</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">3<span>+</span></div>
+      <div class="stat-lbl">Countries</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- US MAP -->
+<section class="map-section">
+  <div class="map-inner">
+    <div class="map-section-label">United States &amp; Canada</div>
+    <div class="map-wrap">
+      <svg id="map-us" viewBox="0 0 960 580"></svg>
+      <div class="tooltip" id="tt-us"></div>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#E8401C" fill-opacity="0.75" stroke="#C5390E" stroke-width="0.5"/></svg>
+        A2A has reached here
+      </div>
+      <div class="legend-item">
+        <svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#E8401C" fill-opacity="0.4" stroke="#C5390E" stroke-width="0.5"/></svg>
+        Bubble size = depth of reach
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD MAP -->
+<section class="map-section">
+  <div class="map-inner">
+    <div class="map-section-label">Global Reach</div>
+    <div class="map-wrap">
+      <svg id="map-world" viewBox="0 0 960 260"></svg>
+      <div class="tooltip" id="tt-world"></div>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#E8401C" fill-opacity="0.75" stroke="#C5390E" stroke-width="0.5"/></svg>
+        A2A brand presence
+      </div>
+      <div class="legend-item">
+        <svg width="12" height="18">
+          <path d="M6,17 C6,17 11,10 11,6.5 A5,5 0 0,0 1,6.5 C1,10 6,17 6,17Z" fill="#D4920A" stroke="#9A6800" stroke-width="1"/>
+          <circle cx="6" cy="6.5" r="1.8" fill="#9A6800"/>
+        </svg>
+        Spotted in the wild
+      </div>
+    </div>
+    <p class="map-note">Each pin marks a place where A2A has landed, been worn, or been spotted. This map grows with the movement.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="index.html"><img src="Pictures/a2alogo_white.svg" alt="Allergic II Average" style="height:28px; display:block; margin-bottom:10px;"></a>
+      <div class="footer-tagline">Excellence is an inner construction project.</div>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-col-label">Navigate</div>
+      <ul>
+        <li><a href="index.html#movement">The Movement</a></li>
+        <li><a href="index.html#experience">The Experience</a></li>
+        <li><a href="gear.html">The Gear</a></li>
+        <li><a href="movement-map.html">The Reach</a></li>
+        <li><a href="contact.html">Start the Conversation</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-label">Booking</div>
+      <a href="mailto:booking@allergic2avg.com" class="footer-email">booking@allergic2avg.com</a>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/allergic2avg/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@allergic2avg" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/allergic2avg/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-credit">
+    <span class="footer-credit-text">Built by</span>
+    <a href="https://bowierg.com" target="_blank" rel="noopener" class="footer-credit-link">Bowie Research Group</a>
+  </div>
+  <div class="footer-bar"></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+// ── Hamburger
+const hamburgerMap = document.getElementById('hamburger-map');
+const navLinksMap = document.getElementById('nav-links-map');
+hamburgerMap.addEventListener('click', (e) => { e.stopPropagation(); navLinksMap.classList.toggle('open'); });
+navLinksMap.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinksMap.classList.remove('open')));
+document.addEventListener('click', (e) => {
+  if (!navLinksMap.contains(e.target) && !hamburgerMap.contains(e.target)) navLinksMap.classList.remove('open');
+});
+
+// ── Map data
+const DATA = [{"city":"Abbotsford","state":"BC","customer_count":1},{"city":"Abilene","state":"TX","customer_count":1},{"city":"Amarillo","state":"TX","customer_count":143},{"city":"American Canyon","state":"CA","customer_count":1},{"city":"Annapolis","state":"MO","customer_count":1},{"city":"Avon","state":"OH","customer_count":1},{"city":"Bay Minette","state":"AL","customer_count":1},{"city":"Bedford","state":"MA","customer_count":1},{"city":"Belmont","state":"CA","customer_count":1},{"city":"Binghamton","state":"NY","customer_count":1},{"city":"Borger","state":"TX","customer_count":3},{"city":"Brady","state":"TX","customer_count":1},{"city":"Burlington","state":"WA","customer_count":1},{"city":"Burnet","state":"TX","customer_count":1},{"city":"Bushland","state":"TX","customer_count":1},{"city":"Canyon","state":"TX","customer_count":10},{"city":"Castroville","state":"CA","customer_count":2},{"city":"Chamblee","state":"GA","customer_count":1},{"city":"Charlotte","state":"NC","customer_count":1},{"city":"Claude","state":"TX","customer_count":1},{"city":"College Station","state":"TX","customer_count":2},{"city":"Cutler Bay","state":"FL","customer_count":1},{"city":"Dalhart","state":"TX","customer_count":1},{"city":"Dallas","state":"TX","customer_count":2},{"city":"Denton","state":"TX","customer_count":1},{"city":"Dover","state":"DE","customer_count":1},{"city":"Edmond","state":"OK","customer_count":2},{"city":"El Cajon","state":"CA","customer_count":1},{"city":"El Paso","state":"TX","customer_count":1},{"city":"Enfield","state":"CT","customer_count":1},{"city":"Ennis","state":"TX","customer_count":1},{"city":"Fort Hood","state":"TX","customer_count":1},{"city":"Fort Lauderdale","state":"FL","customer_count":1},{"city":"Fountain Valley","state":"CA","customer_count":1},{"city":"Frisco","state":"TX","customer_count":2},{"city":"Fritch","state":"TX","customer_count":1},{"city":"Gilbert","state":"AZ","customer_count":1},{"city":"Goodwell","state":"OK","customer_count":2},{"city":"Grand Rapids","state":"MI","customer_count":1},{"city":"Greeley","state":"CO","customer_count":1},{"city":"Gretna","state":"NE","customer_count":1},{"city":"Groom","state":"TX","customer_count":1},{"city":"Harrison","state":"AR","customer_count":1},{"city":"Hollister","state":"MO","customer_count":1},{"city":"Honolulu","state":"HI","customer_count":1},{"city":"Houston","state":"TX","customer_count":1},{"city":"Johnson","state":"KS","customer_count":1},{"city":"Kellyville","state":"OK","customer_count":1},{"city":"Kihei","state":"HI","customer_count":1},{"city":"La Crosse","state":"WI","customer_count":1},{"city":"Land O Lakes","state":"FL","customer_count":1},{"city":"Las Vegas","state":"NV","customer_count":1},{"city":"Levelland","state":"TX","customer_count":4},{"city":"Lincoln","state":"MO","customer_count":1},{"city":"Litchfield Park","state":"AZ","customer_count":1},{"city":"Long Beach","state":"CA","customer_count":1},{"city":"Lorain","state":"OH","customer_count":1},{"city":"Loving","state":"NM","customer_count":1},{"city":"Lubbock","state":"TX","customer_count":7},{"city":"Mack","state":"CO","customer_count":1},{"city":"Manvel","state":"TX","customer_count":1},{"city":"Mary Esther","state":"FL","customer_count":1},{"city":"Monahans","state":"TX","customer_count":1},{"city":"Mount Prospect","state":"IL","customer_count":1},{"city":"Moville","state":"IA","customer_count":1},{"city":"Mustang","state":"OK","customer_count":1},{"city":"Nampa","state":"ID","customer_count":1},{"city":"New Haven","state":"CT","customer_count":1},{"city":"New Paris","state":"IN","customer_count":1},{"city":"North Richland Hills","state":"TX","customer_count":1},{"city":"Oak Ridge","state":"TN","customer_count":1},{"city":"Ocean Springs","state":"MS","customer_count":1},{"city":"Odessa","state":"TX","customer_count":1},{"city":"Pampa","state":"TX","customer_count":2},{"city":"Panhandle","state":"TX","customer_count":2},{"city":"Perryton","state":"TX","customer_count":1},{"city":"Pflugerville","state":"TX","customer_count":1},{"city":"Pittsburgh","state":"PA","customer_count":1},{"city":"Raleigh","state":"NC","customer_count":1},{"city":"Ramsey","state":"MN","customer_count":1},{"city":"Rexburg","state":"ID","customer_count":1},{"city":"Round Rock","state":"TX","customer_count":2},{"city":"Saint Charles","state":"MO","customer_count":1},{"city":"Salinas","state":"CA","customer_count":1},{"city":"San Angelo","state":"TX","customer_count":1},{"city":"San Antonio","state":"TX","customer_count":5},{"city":"San Diego","state":"CA","customer_count":4},{"city":"Scottsbluff","state":"NE","customer_count":1},{"city":"Scottsdale","state":"AZ","customer_count":1},{"city":"Seattle","state":"WA","customer_count":1},{"city":"Seminole","state":"FL","customer_count":1},{"city":"Spearman","state":"TX","customer_count":2},{"city":"Stephenville","state":"TX","customer_count":1},{"city":"Stratford","state":"TX","customer_count":1},{"city":"Studio City","state":"CA","customer_count":1},{"city":"Summerville","state":"SC","customer_count":1},{"city":"Sunray","state":"TX","customer_count":2},{"city":"Timbercreek Canyon","state":"TX","customer_count":1},{"city":"Toledo","state":"OH","customer_count":1},{"city":"Tolleson","state":"AZ","customer_count":1},{"city":"Tulare","state":"CA","customer_count":1},{"city":"Venus","state":"TX","customer_count":1},{"city":"Virginia Beach","state":"VA","customer_count":1},{"city":"Wahiawa","state":"HI","customer_count":1},{"city":"Warwick","state":"RI","customer_count":1},{"city":"Willis","state":"TX","customer_count":1},{"city":"Windsor","state":"ON","customer_count":2}];
+
+const COORDS = {"Abbotsford BC":[49.05,-122.33],"Abilene TX":[32.45,-99.73],"Amarillo TX":[35.22,-101.83],"American Canyon CA":[38.17,-122.25],"Annapolis MO":[37.36,-90.69],"Avon OH":[41.45,-82.03],"Bay Minette AL":[30.88,-87.77],"Bedford MA":[42.49,-71.28],"Belmont CA":[37.52,-122.28],"Binghamton NY":[42.1,-75.91],"Borger TX":[35.67,-101.4],"Brady TX":[31.13,-99.33],"Burlington WA":[48.47,-122.33],"Burnet TX":[30.76,-98.23],"Bushland TX":[35.19,-102.07],"Canyon TX":[34.98,-101.92],"Castroville CA":[36.77,-121.75],"Chamblee GA":[33.89,-84.3],"Charlotte NC":[35.23,-80.84],"Claude TX":[34.88,-101.37],"College Station TX":[30.63,-96.33],"Cutler Bay FL":[25.58,-80.33],"Dalhart TX":[36.06,-102.52],"Dallas TX":[32.78,-96.8],"Denton TX":[33.21,-97.13],"Dover DE":[39.16,-75.52],"Edmond OK":[35.65,-97.48],"El Cajon CA":[32.79,-116.96],"El Paso TX":[31.76,-106.49],"Enfield CT":[41.98,-72.59],"Ennis TX":[32.33,-96.63],"Fort Hood TX":[31.14,-97.78],"Fort Lauderdale FL":[26.12,-80.14],"Fountain Valley CA":[33.71,-117.95],"Frisco TX":[33.15,-96.82],"Fritch TX":[35.64,-101.6],"Gilbert AZ":[33.35,-111.79],"Goodwell OK":[36.6,-101.63],"Grand Rapids MI":[42.96,-85.67],"Greeley CO":[40.42,-104.71],"Gretna NE":[41.14,-96.24],"Groom TX":[35.2,-100.7],"Harrison AR":[36.23,-93.11],"Hollister MO":[36.62,-93.22],"Honolulu HI":[21.31,-157.82],"Houston TX":[29.76,-95.37],"Johnson KS":[37.57,-101.75],"Kellyville OK":[35.94,-96.22],"Kihei HI":[20.76,-156.44],"La Crosse WI":[43.8,-91.24],"Land O Lakes FL":[28.21,-82.46],"Las Vegas NV":[36.17,-115.14],"Levelland TX":[33.59,-102.38],"Lincoln MO":[38.39,-93.34],"Litchfield Park AZ":[33.49,-112.36],"Long Beach CA":[33.77,-118.19],"Lorain OH":[41.45,-82.18],"Loving NM":[32.29,-104.09],"Lubbock TX":[33.58,-101.86],"Mack CO":[39.22,-108.86],"Manvel TX":[29.47,-95.36],"Mary Esther FL":[30.41,-86.66],"Monahans TX":[31.59,-102.89],"Mount Prospect IL":[42.07,-87.94],"Moville IA":[42.49,-96.07],"Mustang OK":[35.38,-97.72],"Nampa ID":[43.57,-116.56],"New Haven CT":[41.31,-72.93],"New Paris IN":[41.5,-85.83],"North Richland Hills TX":[32.83,-97.23],"Oak Ridge TN":[36.01,-84.27],"Ocean Springs MS":[30.41,-88.83],"Odessa TX":[31.85,-102.37],"Pampa TX":[35.54,-100.96],"Panhandle TX":[35.35,-101.38],"Perryton TX":[36.4,-100.8],"Pflugerville TX":[30.44,-97.62],"Pittsburgh PA":[40.44,-79.98],"Raleigh NC":[35.77,-78.64],"Ramsey MN":[45.26,-93.45],"Rexburg ID":[43.83,-111.79],"Round Rock TX":[30.51,-97.68],"Saint Charles MO":[38.79,-90.48],"Salinas CA":[36.68,-121.66],"San Angelo TX":[31.46,-100.44],"San Antonio TX":[29.42,-98.49],"San Diego CA":[32.72,-117.16],"Scottsbluff NE":[41.87,-103.66],"Scottsdale AZ":[33.49,-111.92],"Seattle WA":[47.6,-122.33],"Seminole FL":[27.84,-82.79],"Spearman TX":[36.2,-100.85],"Stephenville TX":[32.22,-98.2],"Stratford TX":[36.34,-102.07],"Studio City CA":[34.14,-118.4],"Summerville SC":[33.02,-80.18],"Sunray TX":[36.01,-101.82],"Timbercreek Canyon TX":[34.89,-101.82],"Toledo OH":[41.66,-83.56],"Tolleson AZ":[33.45,-112.26],"Tulare CA":[36.21,-119.35],"Venus TX":[32.43,-97.1],"Virginia Beach VA":[36.85,-75.98],"Wahiawa HI":[21.5,-158.02],"Warwick RI":[41.7,-71.42],"Willis TX":[30.42,-95.48],"Windsor ON":[42.31,-83.03]};
+
+const CANADA = new Set(['Abbotsford BC','Windsor ON']);
+const RED = '#E8401C', RED_S = '#C5390E';
+const GOLD = '#D4920A', GOLD_S = '#9A6800';
+const MAP_FILL = '#1C1C1C', MAP_STROKE = 'rgba(255,255,255,0.12)', MAP_STROKE_US = 0.9, MAP_STROKE_WORLD = 0.6;
+
+const rScale = d3.scaleSqrt()
+  .domain([0, d3.max(DATA, d => d.customer_count)])
+  .range([4, 36]);
+
+function showTT(ttEl, svgEl, pt, W, html) {
+  const rect = svgEl.getBoundingClientRect();
+  const sx = rect.width / W;
+  const px = pt[0] * sx;
+  const py = pt[1] * sx;
+  ttEl.style.display = 'block';
+  ttEl.style.left = (px + 14) + 'px';
+  ttEl.style.top = (py - 10) + 'px';
+  ttEl.innerHTML = html;
+}
+
+function drawPin(sel, cx, cy, size) {
+  sel.append('path')
+    .attr('d', `M${cx},${cy+size} C${cx},${cy+size} ${cx+size*0.7},${cy+size*0.35} ${cx+size*0.7},${cy} A${size*0.7},${size*0.7} 0 0,0 ${cx-size*0.7},${cy} C${cx-size*0.7},${cy+size*0.35} ${cx},${cy+size} ${cx},${cy+size}Z`)
+    .attr('fill', GOLD).attr('stroke', GOLD_S).attr('stroke-width', 1.2);
+  sel.append('circle').attr('cx', cx).attr('cy', cy).attr('r', size * 0.28).attr('fill', GOLD_S);
+}
+
+// ── US Map
+const WUS = 960, HUS = 580;
+const svgUS = d3.select('#map-us');
+const projUS = d3.geoAlbersUsa().scale(1200).translate([WUS/2, HUS/2+20]);
+const pathUS = d3.geoPath().projection(projUS);
+const ttUS = document.getElementById('tt-us');
+
+d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json').then(us => {
+  svgUS.append('g').selectAll('path')
+    .data(topojson.feature(us, us.objects.states).features)
+    .enter().append('path').attr('d', pathUS)
+    .attr('fill', MAP_FILL).attr('stroke', MAP_STROKE).attr('stroke-width', MAP_STROKE_US);
+
+  const bubG = svgUS.append('g');
+  [...DATA].sort((a, b) => b.customer_count - a.customer_count).forEach(d => {
+    const key = d.city + ' ' + d.state;
+    if (CANADA.has(key)) return;
+    const c = COORDS[key];
+    if (!c) return;
+    const pt = projUS([c[1], c[0]]);
+    if (!pt) return;
+    bubG.append('circle')
+      .attr('cx', pt[0]).attr('cy', pt[1])
+      .attr('r', Math.max(4, rScale(d.customer_count)))
+      .attr('fill', RED).attr('fill-opacity', d.city === 'Amarillo' ? 0.95 : 0.7)
+      .attr('stroke', RED_S).attr('stroke-width', d.city === 'Amarillo' ? 1.5 : 0.5)
+      .style('cursor', 'pointer')
+      .on('mousemove', () => showTT(ttUS, document.getElementById('map-us'), pt, WUS,
+        `<div class="tt-city">${d.city}, ${d.state}</div><div class="tt-count">${d.customer_count > 1 ? d.customer_count + ' people reached' : 'Reached'}</div>`))
+      .on('mouseleave', () => { ttUS.style.display = 'none'; });
+  });
+
+  // Canada dots
+  DATA.filter(d => CANADA.has(d.city + ' ' + d.state)).forEach(d => {
+    const key = d.city + ' ' + d.state;
+    const c = COORDS[key];
+    if (!c) return;
+    const pt = projUS([c[1], c[0]]);
+    if (!pt) return;
+    bubG.append('circle')
+      .attr('cx', pt[0]).attr('cy', pt[1])
+      .attr('r', Math.max(4, rScale(d.customer_count)))
+      .attr('fill', RED).attr('fill-opacity', 0.7)
+      .attr('stroke', RED_S).attr('stroke-width', 0.5)
+      .style('cursor', 'pointer')
+      .on('mousemove', () => showTT(ttUS, document.getElementById('map-us'), pt, WUS,
+        `<div class="tt-city">${d.city}, ${d.state}</div><div class="tt-count">${d.customer_count > 1 ? d.customer_count + ' people reached' : 'Reached'}</div>`))
+      .on('mouseleave', () => { ttUS.style.display = 'none'; });
+  });
+});
+
+// ── World Map
+const WW = 960, HW = 260;
+const svgW = d3.select('#map-world');
+const projW = d3.geoNaturalEarth1().scale(148).translate([WW/2, HW/2+10]);
+const pathW = d3.geoPath().projection(projW);
+const ttW = document.getElementById('tt-world');
+
+const INTL = [
+  { label: 'Abbotsford, BC — Canada', lng: -122.33, lat: 49.05, count: 1 },
+  { label: 'Windsor, ON — Canada', lng: -83.03, lat: 42.31, count: 2 },
+];
+const SIGHTINGS = [
+  { label: 'Spotted in Tokyo, Japan', lng: 139.69, lat: 35.68 },
+];
+
+d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(world => {
+  svgW.append('g').selectAll('path')
+    .data(topojson.feature(world, world.objects.countries).features)
+    .enter().append('path').attr('d', pathW)
+    .attr('fill', MAP_FILL).attr('stroke', MAP_STROKE).attr('stroke-width', MAP_STROKE_WORLD);
+
+  INTL.forEach(d => {
+    const pt = projW([d.lng, d.lat]);
+    if (!pt) return;
+    svgW.append('circle')
+      .attr('cx', pt[0]).attr('cy', pt[1])
+      .attr('r', Math.max(8, 8 + d.count * 2))
+      .attr('fill', RED).attr('fill-opacity', 0.75)
+      .attr('stroke', RED_S).attr('stroke-width', 0.5)
+      .style('cursor', 'pointer')
+      .on('mousemove', () => showTT(ttW, document.getElementById('map-world'), pt, WW,
+        `<div class="tt-city">${d.label}</div><div class="tt-count">${d.count} customer${d.count > 1 ? 's' : ''}</div>`))
+      .on('mouseleave', () => { ttW.style.display = 'none'; });
+  });
+
+  SIGHTINGS.forEach(d => {
+    const pt = projW([d.lng, d.lat]);
+    if (!pt) return;
+    const pinG = svgW.append('g').style('cursor', 'pointer');
+    drawPin(pinG, pt[0], pt[1] - 14, 14);
+    pinG
+      .on('mousemove', () => showTT(ttW, document.getElementById('map-world'), [pt[0], pt[1]-14], WW,
+        `<div class="tt-city">${d.label}</div>`))
+      .on('mouseleave', () => { ttW.style.display = 'none'; });
+  });
+});
+</script>
+</body>
+</html>
